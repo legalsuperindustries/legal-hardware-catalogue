@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legal Hardware Catalogue 2027–28</title>
+<meta name="claude:search" content="The Legal Hardware product catalogue for 2027–28 as a flip book. Readers turn its 89 pages like a paper catalogue, jump to a section, search a product code, and zoom in to read prices. Covers aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits. Also called a digital brochure or page-flip PDF.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Legal Hardware product catalogue 2027–28: aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap">
+<style>
+:root{color-scheme:light;--table:#d8cdbb;--navy:#172b3a;--paper:#fffdf8;--gold:#d9a52b;--ink:#172b3a;--line:#e4dac8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--table);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{min-width:44px;height:44px;border:0;border-radius:6px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px;padding:6px 12px;flex:none}
+.bar button:hover:not(:disabled){background:#ffffff1f}
+h1{font:400 17px/1.2 'Libre Baskerville',Georgia,serif;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#shift{transition:transform .6s ease;filter:drop-shadow(0 14px 18px #3b2c1766)}
+.page{background:#fff;overflow:hidden}
+.page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.end{background:var(--navy)}
+.side{position:absolute;top:50%;margin-top:-28px;width:48px;height:56px;background:var(--navy);color:#fff;z-index:5}
+#prev{left:12px}#next{right:12px}
+.foot{justify-content:center}
+.foot form{display:flex;align-items:center;gap:8px;margin:0 6px;white-space:nowrap}
+#num{width:84px;height:44px;border:1px solid #ffffff66;border-radius:6px;background:#fff;color:var(--ink);text-align:center;font-size:16px}
+#range{flex:1;max-width:460px;height:44px;accent-color:var(--gold)}
+#panel{position:fixed;inset:0 auto 0 0;width:min(400px,100%);background:var(--paper);z-index:20;display:flex;flex-direction:column;box-shadow:0 0 40px #0006}
+#panel header{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#q{flex:1;height:44px;border:1px solid #9b8f7a;border-radius:6px;padding:0 12px;background:#fff;font-size:16px}
+#list{overflow-y:auto;padding:4px 16px 24px;flex:1}
+#list h2{font:400 18px/1.3 'Libre Baskerville',Georgia,serif;margin:20px 0 6px}
+#list button{width:100%;height:auto;min-height:44px;justify-content:space-between;text-align:left;padding:8px;border-bottom:1px solid var(--line);border-radius:0}
+#list button:hover{background:#f3ead9}
+#list img{width:44px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+#list span{flex:1}#list small{display:block;font-size:14px;color:#5c6670}
+#zoom{position:fixed;inset:0;z-index:30;background:var(--navy);display:flex;flex-direction:column}
+#pan{flex:1;overflow:auto;cursor:grab;overscroll-behavior:contain}
+#sheet{display:flex;margin:0 auto}
+#sheet img{width:0;flex:1;display:block;object-fit:contain;background:#fff;user-select:none}
+#msg{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;z-index:40}
+@media(max-width:700px){.side,.wide{display:none!important}#range{display:none}.foot{justify-content:space-between}h1{font-size:15px}}
+@media(min-width:701px){.foot .step{display:none}}
+@media(prefers-reduced-motion:reduce){#shift{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="menu" aria-label="Contents and search"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="wide">Contents</span></button>
+  <h1>Legal Hardware Catalogue 2027–28</h1>
+  <button id="copy" hidden aria-label="Copy link to this page"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
+  <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg><span class="wide">Zoom</span></button>
+  <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<main id="stage">
+  <button id="prev" class="side" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="shift"></div>
+  <button id="next" class="side" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</main>
+<div class="bar foot">
+  <button id="prev2" class="step" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <input id="range" type="range" min="0" max="89" value="0" aria-label="Move through the catalogue">
+  <form id="go"><label for="num">Page</label><input id="num" autocomplete="off" enterkeyhint="go"><span>of 85</span></form>
+  <button id="next2" class="step" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<aside id="panel" hidden aria-label="Contents and search">
+  <header><input id="q" type="search" placeholder="Product code or name" aria-label="Search product code or name" autocomplete="off"><button id="shut" aria-label="Close contents"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <div id="list"></div>
+</aside>
+<div id="zoom" hidden role="dialog" aria-label="Zoomed page">
+  <div class="bar"><h1 id="ztitle"></h1>
+    <button id="zminus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="zplus" aria-label="Zoom in more"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="zshut" aria-label="Close zoom"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="pan"><div id="sheet"></div></div>
+</div>
+<div id="msg" hidden role="status"></div>
+<script src="lib/page-flip.browser.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Sections use the page numbers printed in the catalogue.
+const SECTIONS=[
+ ['Aldrops and latches',[['19 × 5 mm aldrops',1],['16 × 4 mm aldrops',4],['16 × 4 mm laser cutting aldrops',12],['16 × 3 mm aldrops',18],['14 × 2 and 14 × 3 mm aldrops',23],['Latches',29]]],
+ ['Handles',[['Cabinet handles',31],['Door handles',33],['Premium cabinet handles',35],['Premium pull handles',38],['Premium door handles',40],['Concealed handles',58],['Tikli handles',60]]],
+ ['Hardware accessories',[['Hinges',44],['Tower bolts',46],['Door stoppers and chest handles',49],['Knobs',52],['Hangers',54],['Support and gate hook',62],['L-bracket, L-patti and sell buttons',64]]],
+ ['Door kits and handle sets',[['19 × 5 mm door kits',66],['16 × 4 mm door kits',69],['16 × 3 mm door kits',74],['14 × 2 mm door kits',79],['Handle sets',83]]]];
+const STARTS=SECTIONS.flatMap(s=>s[1]).sort((a,b)=>a[1]-b[1]);
+// Book leaves: 0 cover … 87, 88 blank endpaper, 89 back cover.
+const LEAVES=90, fileOf=i=>i===88?0:i===89?89:i+1, f3=n=>String(n).padStart(3,'0');
+const src=(i,d='pages')=>`${d}/${f3(fileOf(i))}.webp`;
+const label=i=>i===0?'Cover':i===1?'Index':i===2?'About':i>=88?'Back':String(i-2);
+const leafOf=t=>{t=String(t).trim().toLowerCase();const n={cover:0,index:1,about:2,back:89}[t];if(n!==undefined)return n;return /^\d+$/.test(t)&&+t>=1&&+t<=85?+t+2:-1};
+const nameOf=i=>{if(i<3||i>87)return label(i);let r='';for(const s of STARTS)if(s[1]<=i-2)r=s[0];return r};
+let book,cur=0,spread=false,size='',data=[],bg=[];
+
+const shown=()=>!spread?[cur]:cur===0?[0]:cur>=89?[89]:[cur,cur+1].filter(i=>i<88);
+function load(){document.querySelectorAll('#book img').forEach(im=>{const i=+im.dataset.i;if(!im.src&&Math.abs(i-cur)<=5)im.src=src(i)})}
+function update(){
+  load();
+  $('shift').style.transform=spread?`translateX(${cur===0?-25:cur>=89?25:0}%)`:'';
+  $('range').value=cur;
+  if(document.activeElement!==$('num'))$('num').value=shown().map(label).join('–');
+  for(const b of['prev','prev2'])$(b).disabled=cur===0;
+  for(const b of['next','next2'])$(b).disabled=cur>=(spread?88:89);
+  try{history.replaceState(null,'','#'+(/^\d/.test(label(cur))?'page-':'')+label(cur).toLowerCase())}catch(e){}
+}
+function build(){
+  const W=$('stage').clientWidth,H=$('stage').clientHeight,R=1273/1800,wide=W>700;
+  const availW=W-(wide?136:20),availH=H-(wide?36:20);
+  spread=availW/2>=availH*R*.62&&W>620;
+  const w=Math.floor(Math.min(availH*R,availW/(spread?2:1))),h=Math.floor(w/R),key=w+'x'+h+spread;
+  if(key===size||w<80)return; size=key;
+  if(book)book.destroy();
+  $('shift').innerHTML='<div id="book"></div>';
+  $('shift').style.width=w*(spread?2:1)+'px';
+  for(let i=0;i<LEAVES;i++){
+    const d=document.createElement('div');d.className='page'+(i===88?' end':'');
+    if(i===0||i===89)d.dataset.density='hard';
+    if(i!==88){const m=new Image();m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');d.append(m);if(bg[fileOf(i)])d.style.background=bg[fileOf(i)]}
+    $('book').append(d);
+  }
+  const start=spread&&cur>0&&cur<89?cur-(cur+1)%2:cur;
+  cur=start;
+  book=new St.PageFlip($('book'),{width:w,height:h,size:'fixed',usePortrait:true,showCover:true,startPage:start,flippingTime:calm?1:800,maxShadowOpacity:.45,mobileScrollSupport:false,swipeDistance:20,showPageCorners:!calm});
+  load();
+  book.loadFromHTML(document.querySelectorAll('#book .page'));
+  book.on('flip',e=>{cur=+e.data;if(!spread&&cur===88){jump(last<88?89:87);return}last=cur;update()});
+  update();
+}
+let last=0;
+function jump(i){if(i<0)return;i=Math.min(89,i);if(spread&&i>0&&i<89)i-=(i+1)%2;last=cur=i;load();book.turnToPage(i);cur=i;update()}
+function step(d){if(!spread&&cur+d===88)return jump(cur+2*d);d>0?book.flipNext():book.flipPrev()}
+function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').hidden=true,2200)}
+
+// Contents and search
+const row=(t,n,i)=>`<button data-i="${i}"><img loading="lazy" alt="" src="${src(i,'thumbs')}"><span>${t}${n?`<small>${n}</small>`:''}</span><b>${label(i)}</b></button>`;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function list(){
+  const raw=$('q').value.trim(),q=norm(raw);
+  if(!q){$('list').innerHTML=row('Index','',1)+row('About the company','',2)+SECTIONS.map(([h,r])=>`<h2>${h}</h2>`+r.map(([t,p])=>row(t,'',p+2)).join('')).join('')+'<h2>Contact</h2>'+row('Company office and sales','',89);return}
+  const words=raw.toLowerCase().split(/\s+/),hits=[];
+  for(const d of data){const i=d.p===89?89:d.p-1;if(i<3||i>87)continue;
+    const c=d.codes.split(' ').filter(x=>norm(x).includes(q)),n=nameOf(i);
+    if(c.length||words.every(w=>n.toLowerCase().includes(w)))hits.push([c.some(x=>norm(x)===q)?0:1,i,n,c.slice(0,5).join(', ')])}
+  hits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  $('list').innerHTML=hits.length?hits.map(h=>row(h[2],h[3],h[1])).join(''):'<p>Nothing matches. Try a code such as A-424 or a name such as hinges.</p>';
+}
+const panel=o=>{$('panel').hidden=!o;if(o){list();if(innerWidth>700)$('q').focus()}else $('menu').focus()};
+$('menu').onclick=()=>panel($('panel').hidden);$('shut').onclick=()=>panel(false);$('q').oninput=list;
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){panel(false);jump(+b.dataset.i)}};
+
+// Zoom
+let z=1,base=1;
+function setZ(n){const p=$('pan'),fx=(p.scrollLeft+p.clientWidth/2)/p.scrollWidth,fy=(p.scrollTop+p.clientHeight/2)/p.scrollHeight;
+  z=Math.max(1,Math.min(5,n));$('sheet').style.width=base*z+'px';
+  p.scrollLeft=fx*p.scrollWidth-p.clientWidth/2;p.scrollTop=fy*p.scrollHeight-p.clientHeight/2;
+  $('zminus').disabled=z<=1;$('zplus').disabled=z>=5}
+function openZ(){const s=shown();if(s[0]===88)return;$('zoom').hidden=false;
+  $('ztitle').textContent=s.map(label).join('–')+(s[0]>2&&s[0]<88?' · '+nameOf(s[0]):'');
+  $('sheet').innerHTML=s.map(i=>`<img alt="Catalogue page ${label(i)}" draggable="false" src="${src(i)}" style="aspect-ratio:1273/1800">`).join('');
+  const p=$('pan');base=Math.min(p.clientWidth,p.clientHeight*s.length*1273/1800);z=1;setZ(innerWidth>700?2:1.8);p.scrollTop=0;p.scrollLeft=s.length===1?(p.scrollWidth-p.clientWidth)/2:0;$('zshut').focus()}
+function shutZ(){$('zoom').hidden=true;$('zin').focus()}
+$('zin').onclick=openZ;$('zshut').onclick=shutZ;$('zplus').onclick=()=>setZ(z*1.35);$('zminus').onclick=()=>setZ(z/1.35);
+$('pan').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z*(e.deltaY<0?1.15:.87))}},{passive:false});
+let drag=null,pinch=0;
+$('pan').onpointerdown=e=>{if(e.pointerType==='mouse'){drag=[e.clientX,e.clientY,$('pan').scrollLeft,$('pan').scrollTop];$('pan').setPointerCapture(e.pointerId)}};
+$('pan').onpointermove=e=>{if(drag){$('pan').scrollLeft=drag[2]+drag[0]-e.clientX;$('pan').scrollTop=drag[3]+drag[1]-e.clientY}};
+$('pan').onpointerup=$('pan').onpointercancel=()=>drag=null;
+const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+$('pan').addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=gap(e.touches)/z},{passive:true});
+$('pan').addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){e.preventDefault();setZ(gap(e.touches)/pinch)}},{passive:false});
+$('pan').addEventListener('touchend',()=>pinch=0);
+
+// On a phone the library only turns a slowly dragged page once it crosses the far edge; a quarter of the page is enough here.
+let t0=null;
+$('stage').addEventListener('touchstart',e=>{t0=e.touches.length===1&&$('shift').contains(e.target)?[e.touches[0].clientX,Date.now(),cur]:null},{capture:true,passive:true});
+$('stage').addEventListener('touchend',e=>{if(!t0||spread)return;const dx=e.changedTouches[0].clientX-t0[0],slow=Date.now()-t0[1]>=250,was=t0[2];t0=null;
+  const c=book.getFlipController().getCalculation();if(c&&c.getPosition().x<=0)return; // the library completes this turn itself
+  if(slow&&Math.abs(dx)>$('shift').clientWidth/4)setTimeout(()=>{if(cur===was)step(dx<0?1:-1)},30)});
+
+// Controls
+for(const b of['prev','prev2'])$(b).onclick=()=>step(-1);
+for(const b of['next','next2'])$(b).onclick=()=>step(1);
+$('range').onchange=e=>jump(+e.target.value);
+$('range').oninput=e=>$('num').value=label(+e.target.value);
+$('num').onfocus=e=>e.target.select();
+$('num').onblur=()=>setTimeout(update);
+$('go').onsubmit=e=>{e.preventDefault();const i=leafOf($('num').value);$('num').blur();i<0?say('Enter a page from 1 to 85'):jump(i)};
+if(document.fullscreenEnabled)$('full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say('Full screen is not available here'));else $('full').hidden=true;
+// On its own web address the page can share its own link; inside another site's frame it cannot.
+if(self===top&&navigator.clipboard){$('copy').hidden=false;$('copy').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say('Link copied'),()=>say('Copy the link from the address bar'))}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('zoom').hidden)shutZ();else if(!$('panel').hidden)panel(false);return}
+  if(!$('zoom').hidden){if(e.key==='+'||e.key==='=')setZ(z*1.35);if(e.key==='-')setZ(z/1.35);return}
+  if(!$('panel').hidden||/INPUT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Home')jump(0);else if(e.key==='End')jump(89)});
+const fromHash=()=>leafOf(location.hash.slice(1).replace('page-',''));
+addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&!shown().includes(i))jump(i)});
+let rt;const sizeWatch=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)});
+fetch('codes.json').then(r=>r.json()).catch(()=>[]).then(d=>{data=d;for(const x of d)bg[x.p]=x.bg;last=cur=Math.max(0,fromHash());build();sizeWatch.observe($('stage'))});
+}
+</script>
+</body>
+</html>
