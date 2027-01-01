@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Legal Hardware Catalogue 2027–28</title>
-<meta name="claude:search" content="The Legal Hardware product catalogue for 2027–28 as a flip book. Readers turn its 89 pages like a paper catalogue, search for an item by code or name and see it marked on its page, browse by product, and zoom in to read prices. Covers aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits. Also called a digital brochure or page-flip PDF.">
+<meta name="claude:search" content="The Legal Hardware product catalogue for 2027–28 as a flip book. Readers turn its 89 pages like a paper catalogue, search for an item by code or name and see it marked on its page, browse by product, zoom in to read prices, and download it as a PDF. Covers aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits. Also called a digital brochure or page-flip PDF.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Legal Hardware product catalogue 2027–28: aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits.">
 <meta property="og:title" content="Legal Hardware Catalogue 2027–28">
 <meta property="og:description" content="Turn the pages, search any item code and zoom in to see prices.">
-<link rel="preload" as="image" href="m/001.webp">
+<link rel="preload" as="image" href="m/001.webp?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap">
 <style>
 :root{color-scheme:light;--table:#d8cdbb;--navy:#172b3a;--paper:#fffdf8;--gold:#d9a52b;--ink:#172b3a;--line:#e4dac8;--soft:#5c6670}
@@ -17,9 +17,10 @@
 html,body{height:100%}
 body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--table);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
-button{min-width:44px;height:44px;border:0;border-radius:8px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;touch-action:manipulation}
+button,.btn{min-width:44px;height:44px;border:0;border-radius:8px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
-button:active:not(:disabled){transform:scale(.96)}
+.btn{color:inherit;text-decoration:none;white-space:nowrap}
+button:active:not(:disabled),.btn:active{transform:scale(.96)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
@@ -81,7 +82,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:700px){
  .side,.wide{display:none!important}
  .top{flex-wrap:wrap;padding-inline:12px;row-gap:8px;padding-bottom:10px;justify-content:space-between}
- .top img{height:42px}
+ .top img{height:42px;margin-right:auto}
+ #down,#share{padding:0 7px;gap:6px;font-size:15px}
  #find{order:5;flex:0 0 100%;max-width:none}
  .foot{justify-content:space-between;gap:2px;padding-inline:6px}
  .tab{flex-direction:column;gap:1px;height:52px;min-width:68px;font-size:13px;line-height:1.2;padding:0 4px}
@@ -89,6 +91,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .foot label{display:none}
 }
 @media(prefers-reduced-motion:reduce){#shift,#one.glide .page,#one.glide .page::after{transition:none}.mark{animation:none}}
+@media (max-width:359px){#down,#share{font-size:13px;gap:4px;padding:0 4px}#down svg,#share svg{width:18px;height:18px}}
 </style>
 </head>
 <body>
@@ -96,6 +99,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 <header class="top">
   <img src="logo.webp" alt="Legal, Open With Elegance" width="115" height="44">
   <button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search item code or name</button>
+  <a id="down" class="btn" href="Legal-Hardware-Catalogue-2027-28.pdf?v=3" download="Legal-Hardware-Catalogue-2027-28.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
   <button id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/></svg>Share</button>
   <button id="full" class="wide" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </header>
@@ -138,7 +142,7 @@ const STARTS=SECTIONS.flatMap(s=>s[1]).sort((a,b)=>a[1]-b[1]);
 // Book leaves: 0 cover … 87, 88 blank endpaper (two-page view only), 89 back cover.
 const LEAVES=90, fileOf=i=>i===89?89:i+1;
 // m = pages for turning, pages = large pages for zoom, thumbs = lists.
-const src=(i,d='m')=>`${d}/${String(fileOf(i)).padStart(3,'0')}.webp`;
+const src=(i,d='m')=>`${d}/${String(fileOf(i)).padStart(3,'0')}.webp?v=3`;
 const label=i=>i===0?'Cover':i===1?'Index':i===2?'About':i>=88?'Back':String(i-2);
 const leafOf=t=>{t=String(t).trim().toLowerCase();const n={cover:0,index:1,about:2,back:89}[t];if(n!==undefined)return n;return /^\d+$/.test(t)&&+t>=1&&+t<=85?+t+2:-1};
 const nameOf=i=>{if(i<3||i>87)return label(i);let r='';for(const s of STARTS)if(s[1]<=i-2)r=s[0];return r};
@@ -340,7 +344,7 @@ addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&!shown().includes
 let rt;const sizeWatch=new ResizeObserver(()=>{if(document.activeElement===$('num')||document.activeElement===$('q'))return;clearTimeout(rt);rt=setTimeout(build,120)});
 if(history.state?.over)try{history.replaceState(null,'')}catch(e){}
 cur=Math.max(0,fromHash());build();sizeWatch.observe(stage);
-fetch('codes.json?v=2').then(r=>r.json()).then(d=>{data=d;index();document.querySelectorAll('#shift .page').forEach(p=>{const n=info[+p.dataset.leaf];if(n)p.style.background=n.bg});if(!$('panel').hidden)list()}).catch(()=>{});
+fetch('codes.json?v=3').then(r=>r.json()).then(d=>{data=d;index();document.querySelectorAll('#shift .page').forEach(p=>{const n=info[+p.dataset.leaf];if(n)p.style.background=n.bg});if(!$('panel').hidden)list()}).catch(()=>{});
 }
 </script>
 </body>
