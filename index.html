@@ -3,79 +3,121 @@
 <head>
 <meta charset="utf-8">
 <title>Legal Hardware Catalogue 2027–28</title>
-<meta name="claude:search" content="The Legal Hardware product catalogue for 2027–28 as a flip book. Readers turn its 89 pages like a paper catalogue, jump to a section, search a product code, and zoom in to read prices. Covers aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits. Also called a digital brochure or page-flip PDF.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="The Legal Hardware product catalogue for 2027–28 as a flip book. Readers turn its 89 pages like a paper catalogue, search for an item by code or name and see it marked on its page, browse by product, and zoom in to read prices. Covers aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits. Also called a digital brochure or page-flip PDF.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Legal Hardware product catalogue 2027–28: aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits.">
+<meta property="og:title" content="Legal Hardware Catalogue 2027–28">
+<meta property="og:description" content="Turn the pages, search any item code and zoom in to see prices.">
+<link rel="preload" as="image" href="m/001.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap">
 <style>
-:root{color-scheme:light;--table:#d8cdbb;--navy:#172b3a;--paper:#fffdf8;--gold:#d9a52b;--ink:#172b3a;--line:#e4dac8}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--table:#d8cdbb;--navy:#172b3a;--paper:#fffdf8;--gold:#d9a52b;--ink:#172b3a;--line:#e4dac8;--soft:#5c6670}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;display:flex;flex-direction:column;background:var(--table);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--table);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
-button{min-width:44px;height:44px;border:0;border-radius:6px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+button{min-width:44px;height:44px;border:0;border-radius:8px;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
+button:active:not(:disabled){transform:scale(.96)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
-.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px;padding:6px 12px;flex:none}
-.bar button:hover:not(:disabled){background:#ffffff1f}
-h1{font:400 17px/1.2 'Libre Baskerville',Georgia,serif;margin:0 auto 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
-#shift{transition:transform .6s ease;filter:drop-shadow(0 14px 18px #3b2c1766)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Top */
+.top{flex:none;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));z-index:6}
+.top img{height:44px;width:auto;display:block}
+#find{flex:1;max-width:520px;margin:0 auto;justify-content:flex-start;height:46px;padding:0 16px;border:2px solid var(--navy);border-radius:23px;background:#fff;color:var(--soft)}
+#find svg{color:var(--navy)}
+#find:hover{background:var(--paper)}
+/* Book */
+#stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#stage.single{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#shift{transition:transform .6s ease}
 .page{background:#fff;overflow:hidden}
-.page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+#book .page{box-shadow:0 2px 16px #3b2c1755}
 .end{background:var(--navy)}
+#one{position:relative;perspective:2200px;perspective-origin:50% 50%;box-shadow:0 10px 28px #3b2c1766}
+#one .page{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden;will-change:transform}
+#one .page::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b120a99,#1b120a26 45%,#1b120a4d);opacity:var(--s,0);pointer-events:none}
+#one.glide .page,#one.glide .page::after{transition:transform var(--t,.42s) cubic-bezier(.22,.7,.25,1),opacity var(--t,.42s) linear}
+.mark{position:absolute;border:3px solid #c8102e;border-radius:8px;box-shadow:0 0 0 4px #ffffffb3;pointer-events:none;animation:mark .5s ease 3}
+@keyframes mark{50%{transform:scale(1.25)}}
 .side{position:absolute;top:50%;margin-top:-28px;width:48px;height:56px;background:var(--navy);color:#fff;z-index:5}
 #prev{left:12px}#next{right:12px}
-.foot{justify-content:center}
-.foot form{display:flex;align-items:center;gap:8px;margin:0 6px;white-space:nowrap}
-#num{width:84px;height:44px;border:1px solid #ffffff66;border-radius:6px;background:#fff;color:var(--ink);text-align:center;font-size:16px}
-#range{flex:1;max-width:460px;height:44px;accent-color:var(--gold)}
-#panel{position:fixed;inset:0 auto 0 0;width:min(400px,100%);background:var(--paper);z-index:20;display:flex;flex-direction:column;box-shadow:0 0 40px #0006}
-#panel header{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
-#q{flex:1;height:44px;border:1px solid #9b8f7a;border-radius:6px;padding:0 12px;background:#fff;font-size:16px}
-#list{overflow-y:auto;padding:4px 16px 24px;flex:1}
-#list h2{font:400 18px/1.3 'Libre Baskerville',Georgia,serif;margin:20px 0 6px}
-#list button{width:100%;height:auto;min-height:44px;justify-content:space-between;text-align:left;padding:8px;border-bottom:1px solid var(--line);border-radius:0}
-#list button:hover{background:#f3ead9}
-#list img{width:44px;height:62px;object-fit:contain;background:#fff;border:1px solid var(--line)}
-#list span{flex:1}#list small{display:block;font-size:14px;color:#5c6670}
-#zoom{position:fixed;inset:0;z-index:30;background:var(--navy);display:flex;flex-direction:column}
-#pan{flex:1;overflow:auto;cursor:grab;overscroll-behavior:contain}
-#sheet{display:flex;margin:0 auto}
-#sheet img{width:0;flex:1;display:block;object-fit:contain;background:#fff;user-select:none}
-#msg{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;z-index:40}
-@media(max-width:700px){.side,.wide{display:none!important}#range{display:none}.foot{justify-content:space-between}h1{font-size:15px}}
-@media(min-width:701px){.foot .step{display:none}}
-@media(prefers-reduced-motion:reduce){#shift{transition:none}}
+/* Bottom */
+.foot{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.foot form{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#num{width:76px;height:44px;border:0;border-radius:8px;background:#fff;color:var(--ink);text-align:center;font-size:16px;font-weight:600}
+#range{flex:1;max-width:420px;height:44px;accent-color:var(--gold)}
+/* Search and contents */
+#panel{position:fixed;inset:0 auto 0 0;width:min(440px,100%);background:var(--paper);z-index:20;display:flex;flex-direction:column;box-shadow:0 0 40px #0006}
+#panel header{display:flex;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:#fff;border-bottom:1px solid var(--line)}
+.field{flex:1;position:relative}
+.field svg{position:absolute;left:14px;top:12px;pointer-events:none}
+#q{width:100%;height:46px;border:2px solid var(--navy);border-radius:23px;padding:0 14px 0 44px;background:#fff;font-size:16px;appearance:none}
+#list{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 16px calc(28px + env(safe-area-inset-bottom,0px));flex:1}
+#list h2{font:400 19px/1.3 'Libre Baskerville',Georgia,serif;margin:22px 0 10px}
+#list p{margin:14px 0 8px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{height:auto;padding:0;display:block;text-align:left;background:#fff;border:1px solid var(--line);overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%;display:block;background:#efe6d6}
+.card span{display:block;padding:9px 10px 11px;font-weight:600;font-size:15px;line-height:1.3}
+.row{width:100%;height:auto;min-height:64px;justify-content:flex-start;text-align:left;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);border-radius:0}
+.row img{width:46px;height:65px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+.row span{flex:1;font-weight:600}.row small{display:block;font-weight:400;font-size:14px;line-height:1.4;color:var(--soft)}
+.row em{font-style:normal;font-size:14px;white-space:nowrap;color:var(--soft)}
+.row:hover,.card:hover{background:#f6eedf}
+/* Zoom */
+#zoom{position:fixed;inset:0;z-index:30;background:#20303c;display:flex;flex-direction:column}
+#zoom .zb{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
+#ztitle{margin:0 auto 0 4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pan{flex:1;overflow:auto;cursor:grab;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#sheet{display:flex;margin:0 auto;transform-origin:0 0}
+#sheet img{width:0;flex:1;display:block;object-fit:contain;background:#fff center/contain no-repeat;user-select:none;-webkit-user-select:none}
+#msg{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:40;width:max-content;max-width:calc(100% - 32px)}
+@media(min-width:701px){.slim{display:none!important}.foot .wide{display:inline-flex}}
+@media(max-width:700px){
+ .side,.wide{display:none!important}
+ .top{flex-wrap:wrap;padding-inline:12px;row-gap:8px;padding-bottom:10px;justify-content:space-between}
+ .top img{height:42px}
+ #find{order:5;flex:0 0 100%;max-width:none}
+ .foot{justify-content:space-between;gap:2px;padding-inline:6px}
+ .tab{flex-direction:column;gap:1px;height:52px;min-width:68px;font-size:13px;line-height:1.2;padding:0 4px}
+ .foot form{gap:6px;font-size:14px}#num{width:56px;padding:0}
+ .foot label{display:none}
+}
+@media(prefers-reduced-motion:reduce){#shift,#one.glide .page,#one.glide .page::after{transition:none}.mark{animation:none}}
 </style>
 </head>
 <body>
-<div class="bar">
-  <button id="menu" aria-label="Contents and search"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="wide">Contents</span></button>
-  <h1>Legal Hardware Catalogue 2027–28</h1>
-  <button id="copy" hidden aria-label="Copy link to this page"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
-  <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg><span class="wide">Zoom</span></button>
-  <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-</div>
+<h1>Legal Hardware Catalogue 2027–28</h1>
+<header class="top">
+  <img src="logo.webp" alt="Legal, Open With Elegance" width="115" height="44">
+  <button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search item code or name</button>
+  <button id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/></svg>Share</button>
+  <button id="full" class="wide" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
 <main id="stage">
   <button id="prev" class="side" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div id="shift"></div>
   <button id="next" class="side" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </main>
-<div class="bar foot">
-  <button id="prev2" class="step" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <input id="range" type="range" min="0" max="89" value="0" aria-label="Move through the catalogue">
-  <form id="go"><label for="num">Page</label><input id="num" autocomplete="off" enterkeyhint="go"><span>of 85</span></form>
-  <button id="next2" class="step" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
-<aside id="panel" hidden aria-label="Contents and search">
-  <header><input id="q" type="search" placeholder="Product code or name" aria-label="Search product code or name" autocomplete="off"><button id="shut" aria-label="Close contents"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+<nav class="foot" aria-label="Catalogue">
+  <button id="menu" class="tab"><svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/></svg><span>Products</span></button>
+  <button id="prev2" class="slim" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <input id="range" class="wide" type="range" min="0" max="89" value="0" aria-label="Move through the catalogue">
+  <form id="go"><label for="num">Page</label><input id="num" autocomplete="off" enterkeyhint="go" aria-label="Page number"><span>of 85</span></form>
+  <button id="next2" class="slim" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="zin" class="tab"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg><span>Zoom</span></button>
+</nav>
+<aside id="panel" hidden aria-label="Search and products">
+  <header><div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="A-424, hinges, brass handle" aria-label="Search item code or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div id="list"></div>
 </aside>
 <div id="zoom" hidden role="dialog" aria-label="Zoomed page">
-  <div class="bar"><h1 id="ztitle"></h1>
+  <div class="zb"><div id="ztitle"></div>
     <button id="zminus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button id="zplus" aria-label="Zoom in more"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
     <button id="zshut" aria-label="Close zoom"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -85,7 +127,7 @@ h1{font:400 17px/1.2 'Libre Baskerville',Georgia,serif;margin:0 auto 0 6px;white
 <script src="lib/page-flip.browser.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, R=1273/1800;
 // Sections use the page numbers printed in the catalogue.
 const SECTIONS=[
  ['Aldrops and latches',[['19 × 5 mm aldrops',1],['16 × 4 mm aldrops',4],['16 × 4 mm laser cutting aldrops',12],['16 × 3 mm aldrops',18],['14 × 2 and 14 × 3 mm aldrops',23],['Latches',29]]],
@@ -93,119 +135,212 @@ const SECTIONS=[
  ['Hardware accessories',[['Hinges',44],['Tower bolts',46],['Door stoppers and chest handles',49],['Knobs',52],['Hangers',54],['Support and gate hook',62],['L-bracket, L-patti and sell buttons',64]]],
  ['Door kits and handle sets',[['19 × 5 mm door kits',66],['16 × 4 mm door kits',69],['16 × 3 mm door kits',74],['14 × 2 mm door kits',79],['Handle sets',83]]]];
 const STARTS=SECTIONS.flatMap(s=>s[1]).sort((a,b)=>a[1]-b[1]);
-// Book leaves: 0 cover … 87, 88 blank endpaper, 89 back cover.
-const LEAVES=90, fileOf=i=>i===88?0:i===89?89:i+1, f3=n=>String(n).padStart(3,'0');
-const src=(i,d='pages')=>`${d}/${f3(fileOf(i))}.webp`;
+// Book leaves: 0 cover … 87, 88 blank endpaper (two-page view only), 89 back cover.
+const LEAVES=90, fileOf=i=>i===89?89:i+1;
+// m = pages for turning, pages = large pages for zoom, thumbs = lists.
+const src=(i,d='m')=>`${d}/${String(fileOf(i)).padStart(3,'0')}.webp`;
 const label=i=>i===0?'Cover':i===1?'Index':i===2?'About':i>=88?'Back':String(i-2);
 const leafOf=t=>{t=String(t).trim().toLowerCase();const n={cover:0,index:1,about:2,back:89}[t];if(n!==undefined)return n;return /^\d+$/.test(t)&&+t>=1&&+t<=85?+t+2:-1};
 const nameOf=i=>{if(i<3||i>87)return label(i);let r='';for(const s of STARTS)if(s[1]<=i-2)r=s[0];return r};
-let book,cur=0,spread=false,size='',data=[],bg=[];
+const after=i=>i>=89?-1:i===87?89:i+1, before=i=>i<=0?-1:i===89?87:i-1;
+let book=null,cur=0,spread=false,size='',data=[],info={},items=[],mark=null;
 
 const shown=()=>!spread?[cur]:cur===0?[0]:cur>=89?[89]:[cur,cur+1].filter(i=>i<88);
-function load(){document.querySelectorAll('#book img').forEach(im=>{const i=+im.dataset.i;if(!im.src&&Math.abs(i-cur)<=5)im.src=src(i)})}
+function leaf(i,eager){
+  const d=document.createElement('div');d.className='page'+(i===88?' end':'');d.dataset.leaf=i;
+  if(i!==88){const m=new Image();m.decoding='async';m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');if(eager)m.src=src(i);d.append(m);if(info[i])d.style.background=info[i].bg}
+  return d;
+}
 function update(){
-  load();
   $('shift').style.transform=spread?`translateX(${cur===0?-25:cur>=89?25:0}%)`:'';
   $('range').value=cur;
   if(document.activeElement!==$('num'))$('num').value=shown().map(label).join('–');
   for(const b of['prev','prev2'])$(b).disabled=cur===0;
   for(const b of['next','next2'])$(b).disabled=cur>=(spread?88:89);
-  try{history.replaceState(null,'','#'+(/^\d/.test(label(cur))?'page-':'')+label(cur).toLowerCase())}catch(e){}
+  try{history.replaceState(history.state,'','#'+(/^\d/.test(label(cur))?'page-':'')+label(cur).toLowerCase())}catch(e){}
+  paintMark();
 }
+function paintMark(){
+  document.querySelectorAll('.mark').forEach(m=>m.remove());
+  if(!mark)return;
+  if(!shown().includes(mark.i)){mark=null;return}
+  const p=document.querySelector(`#shift .page[data-leaf="${mark.i}"]`);if(!p)return;
+  const a=info[mark.i].a,w=Math.min(1,a/R),h=Math.min(1,R/a),[x,y,bw,bh]=mark.box,m=document.createElement('div');
+  m.className='mark';m.style.cssText=`left:calc(${((1-w)/2+x*w)*100}% - 7px);top:calc(${((1-h)/2+y*h)*100}% - 6px);width:calc(${bw*w*100}% + 14px);height:calc(${bh*h*100}% + 12px)`;p.append(m);
+}
+
+// Single page view: the page follows the finger. Only transforms and opacity change, so the phone's graphics chip does the work.
+const one={w:0,leaves:new Map(),busy:0};
+const pose=(i,a)=>{const d=one.leaves.get(i);if(!d)return;d.style.transform=a?`rotateY(${-a}deg)`:'none';d.style.setProperty('--s',a/90)};
+function stock(){ // keep the pages on both sides of the open one ready and decoded
+  const want=[cur];let n=cur,p=cur;for(let k=0;k<3;k++){n=after(n);if(n>=0)want.push(n)}for(let k=0;k<2;k++){p=before(p);if(p>=0)want.push(p)}
+  for(const [i,d] of one.leaves)if(!want.includes(i)){d.remove();one.leaves.delete(i)}
+  for(const i of want)if(!one.leaves.has(i)){const d=leaf(i,true);d.style.zIndex=200-i;one.leaves.set(i,d);$('one').append(d);pose(i,i<cur?90:0);d.firstChild.decode?.().catch(()=>{})}
+}
+function settle(to,ms=420){ // finish a turn, or let the page fall back
+  const el=$('one');el.style.setProperty('--t',(calm?0:ms)+'ms');el.classList.add('glide');el.offsetWidth;
+  cur=to;for(const i of one.leaves.keys())pose(i,i<cur?90:0);
+  update();clearTimeout(one.busy);one.busy=setTimeout(()=>{el.classList.remove('glide');stock()},(calm?0:ms)+30);
+}
+function turn(d){const to=d>0?after(cur):before(cur);if(to<0)return;if(!one.leaves.has(to)){clearTimeout(one.busy);$('one').classList.remove('glide');stock()}settle(to)}
+
+let drag=null,tap=null;const fingers=new Map();
+const stage=$('stage');
+stage.addEventListener('pointerdown',e=>{
+  if(spread||e.target.closest('button')||e.button)return;
+  fingers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(fingers.size===2){if(drag?.leaf!=null)settle(cur,200);drag=null;tap=null;fingers.clear();const r=$('one').getBoundingClientRect();openZ((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);return}
+  clearTimeout(one.busy);$('one').classList.remove('glide');stock();for(const i of one.leaves.keys())pose(i,i<cur?90:0);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0,leaf:null};
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+});
+const angle=dx=>{const c=dx<0?1+dx/(one.w*.95):dx/(one.w*.95);return Math.acos(Math.max(0,Math.min(1,c)))*180/Math.PI};
+let frame=0;
+stage.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dt=e.timeStamp-drag.lt;
+  if(dt>0){drag.v=.6*(e.clientX-drag.lx)/dt+.4*drag.v;drag.lx=e.clientX;drag.lt=e.timeStamp}
+  if(drag.leaf===null){if(Math.abs(dx)<7)return;drag.dir=dx<0?1:-1;const to=drag.dir>0?after(cur):before(cur);if(to<0){drag.end=true;return}drag.end=false;drag.leaf=drag.dir>0?cur:to;drag.x+=dx<0?-7:7}
+  drag.dx=e.clientX-drag.x;
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(drag&&drag.leaf!==null)pose(drag.leaf,angle(drag.dir>0?Math.min(0,drag.dx):Math.max(0,drag.dx)))});
+});
+function lift(e){
+  fingers.delete(e.pointerId);if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;
+  if(g.leaf!==null){
+    const go=e.type==='pointerup'&&(g.v*g.dir<-.3||(g.dx*g.dir<-one.w*.28&&g.v*g.dir<.2));
+    const ms=Math.max(200,Math.min(420,420-Math.abs(g.v)*120));settle(go?(g.dir>0?after(cur):before(cur)):cur,ms);return}
+  if(e.type!=='pointerup'||Math.abs(e.clientX-g.x)>10||Math.abs(e.clientY-g.y)>10||e.timeStamp-g.t>400)return;
+  // Tap the page edge to turn; double tap the middle to zoom.
+  const r=$('one').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  if(x<.2)return turn(-1);if(x>.8)return turn(1);
+  if(tap&&e.timeStamp-tap<350){tap=null;openZ(x,y)}else tap=e.timeStamp;
+}
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
+
 function build(){
-  const W=$('stage').clientWidth,H=$('stage').clientHeight,R=1273/1800,wide=W>700;
-  const availW=W-(wide?136:20),availH=H-(wide?36:20);
-  spread=availW/2>=availH*R*.62&&W>620;
-  const w=Math.floor(Math.min(availH*R,availW/(spread?2:1))),h=Math.floor(w/R),key=w+'x'+h+spread;
-  if(key===size||w<80)return; size=key;
-  if(book)book.destroy();
-  $('shift').innerHTML='<div id="book"></div>';
-  $('shift').style.width=w*(spread?2:1)+'px';
-  for(let i=0;i<LEAVES;i++){
-    const d=document.createElement('div');d.className='page'+(i===88?' end':'');
-    if(i===0||i===89)d.dataset.density='hard';
-    if(i!==88){const m=new Image();m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');d.append(m);if(bg[fileOf(i)])d.style.background=bg[fileOf(i)]}
-    $('book').append(d);
+  const W=stage.clientWidth,H=stage.clientHeight,wide=W>700;
+  const availW=W-(wide?136:16),availH=H-(wide?36:16);
+  const two=availW/2>=availH*R*.62&&W>620;
+  const w=Math.floor(Math.min(availH*R,availW/(two?2:1))),h=Math.floor(w/R),key=w+'x'+h+two;
+  if(key===size||w<80)return; size=key;spread=two;
+  if(book){book.destroy();book=null}
+  clearTimeout(one.busy);one.leaves.clear();stage.classList.toggle('single',!two);
+  $('shift').style.width=w*(two?2:1)+'px';
+  if(!two){
+    if(cur===88)cur=89;one.w=w;
+    $('shift').innerHTML=`<div id="one" style="width:${w}px;height:${h}px"></div>`;stock();update();return;
   }
-  const start=spread&&cur>0&&cur<89?cur-(cur+1)%2:cur;
-  cur=start;
-  book=new St.PageFlip($('book'),{width:w,height:h,size:'fixed',usePortrait:true,showCover:true,startPage:start,flippingTime:calm?1:800,maxShadowOpacity:.45,mobileScrollSupport:false,swipeDistance:20,showPageCorners:!calm});
-  load();
-  book.loadFromHTML(document.querySelectorAll('#book .page'));
-  book.on('flip',e=>{cur=+e.data;if(!spread&&cur===88){jump(last<88?89:87);return}last=cur;update()});
+  $('shift').innerHTML='<div id="book"></div>';
+  for(let i=0;i<LEAVES;i++){const d=leaf(i);if(i===0||i===89)d.dataset.density='hard';$('book').append(d)}
+  if(cur>0&&cur<89)cur-=(cur+1)%2;
+  book=new St.PageFlip($('book'),{width:w,height:h,size:'fixed',usePortrait:false,showCover:true,startPage:cur,flippingTime:calm?1:700,maxShadowOpacity:.4,swipeDistance:20,showPageCorners:!calm});
+  load();book.loadFromHTML(document.querySelectorAll('#book .page'));
+  book.on('flip',e=>{cur=+e.data;load();update()});
   update();
 }
-let last=0;
-function jump(i){if(i<0)return;i=Math.min(89,i);if(spread&&i>0&&i<89)i-=(i+1)%2;last=cur=i;load();book.turnToPage(i);cur=i;update()}
-function step(d){if(!spread&&cur+d===88)return jump(cur+2*d);d>0?book.flipNext():book.flipPrev()}
+function load(){document.querySelectorAll('#book img').forEach(m=>{const i=+m.dataset.i;if(!m.src&&Math.abs(i-cur)<=5)m.src=src(i)})}
+function jump(i){if(i<0)return;i=Math.min(89,i);
+  if(!spread){if(i===88)i=89;if(i===after(cur)||i===before(cur))return settle(i);clearTimeout(one.busy);$('one').classList.remove('glide');cur=i;stock();for(const k of one.leaves.keys())pose(k,k<cur?90:0);return update()}
+  if(i>0&&i<89)i-=(i+1)%2;cur=i;load();book.turnToPage(i);cur=i;update()}
+function step(d){if(!spread)return turn(d);d>0?book.flipNext():book.flipPrev()}
 function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').hidden=true,2200)}
 
-// Contents and search
-const row=(t,n,i)=>`<button data-i="${i}"><img loading="lazy" alt="" src="${src(i,'thumbs')}"><span>${t}${n?`<small>${n}</small>`:''}</span><b>${label(i)}</b></button>`;
-const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-function list(){
-  const raw=$('q').value.trim(),q=norm(raw);
-  if(!q){$('list').innerHTML=row('Index','',1)+row('About the company','',2)+SECTIONS.map(([h,r])=>`<h2>${h}</h2>`+r.map(([t,p])=>row(t,'',p+2)).join('')).join('')+'<h2>Contact</h2>'+row('Company office and sales','',89);return}
-  const words=raw.toLowerCase().split(/\s+/),hits=[];
-  for(const d of data){const i=d.p===89?89:d.p-1;if(i<3||i>87)continue;
-    const c=d.codes.split(' ').filter(x=>norm(x).includes(q)),n=nameOf(i);
-    if(c.length||words.every(w=>n.toLowerCase().includes(w)))hits.push([c.some(x=>norm(x)===q)?0:1,i,n,c.slice(0,5).join(', ')])}
-  hits.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-  $('list').innerHTML=hits.length?hits.map(h=>row(h[2],h[3],h[1])).join(''):'<p>Nothing matches. Try a code such as A-424 or a name such as hinges.</p>';
+// Search and product list
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const row=(t,n,i,k='')=>`<button class="row" data-i="${i}" data-k="${k}"><img loading="lazy" alt="" src="${src(i,'thumbs')}"><span>${esc(t)}${n?`<small>${esc(n)}</small>`:''}</span><em>${/^\d/.test(label(i))?'Page ':''}${label(i)}</em></button>`;
+const card=(t,i)=>`<button class="card" data-i="${i}"><img loading="lazy" alt="" src="${src(i,'thumbs')}"><span>${esc(t)}</span></button>`;
+function index(){
+  for(const d of data){const i=d.p===89?89:d.p-1;info[i]=d;if(i<3||i>87)continue;
+    d.hay=(nameOf(i)+' '+d.words).toLowerCase();
+    // A-424 and 195A-424 on one page are the same item: show them as one result.
+    for(const [c,...box] of d.codes){if(d.codes.some(([o])=>o!==c&&/^\d/.test(c)&&c.replace(/^\d+/,'')===o))continue;
+      const longer=d.codes.find(([o])=>o!==c&&/^\d/.test(o)&&o.replace(/^\d+/,'')===c);
+      items.push({c,full:longer?longer[0]:'',i,box,keys:[norm(c),longer?norm(longer[0]):'']})}}
 }
-const panel=o=>{$('panel').hidden=!o;if(o){list();if(innerWidth>700)$('q').focus()}else $('menu').focus()};
-$('menu').onclick=()=>panel($('panel').hidden);$('shut').onclick=()=>panel(false);$('q').oninput=list;
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){panel(false);jump(+b.dataset.i)}};
+function results(raw){
+  const q=norm(raw),out=[];
+  for(const [k,t] of items.entries()){const hit=t.keys.filter(x=>x&&x.includes(q));if(hit.length)out.push([hit.some(x=>x===q)?0:hit.some(x=>x.endsWith(q))?1:2,t.i,k])}
+  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(out.length&&/\d/.test(q))return[out.length,out.slice(0,80).map(([,i,k])=>{const t=items[k];return row(t.c,(t.full?t.full+' · ':'')+nameOf(i),i,k)}).join('')];
+  const words=raw.toLowerCase().split(/[\s,]+/).filter(Boolean).map(w=>w.length>3?w.replace(/s$/,''):w),pages=[];
+  for(const d of data){if(!d.hay)continue;const i=d.p-1;
+    if(words.every(w=>d.hay.includes(w)||/\d/.test(w)&&d.codes.some(([c])=>norm(c).includes(norm(w)))))pages.push([words.every(w=>nameOf(i).toLowerCase().includes(w))?0:1,i,d])}
+  pages.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(pages.length)return[pages.length,pages.map(([,i,d])=>{const c=items.filter(t=>t.i===i).map(t=>t.c);return row(nameOf(i),c.slice(0,4).join(', ')+(c.length>4?` and ${c.length-4} more`:''),i)}).join('')];
+  return[out.length,out.slice(0,80).map(([,i,k])=>row(items[k].c,nameOf(i),i,k)).join('')];
+}
+function list(){
+  const raw=$('q').value.trim();$('list').scrollTop=0;
+  if(!norm(raw)){$('list').innerHTML=SECTIONS.map(([h,r])=>`<h2>${h}</h2><div class="grid">${r.map(([t,p])=>card(t,p+2)).join('')}</div>`).join('')+'<h2>Company</h2><div class="grid">'+card('About Legal Hardware',2)+card('Contact and address',89)+'</div>';return}
+  const[n,html]=results(raw);
+  $('list').innerHTML=n?`<p role="status">${n} ${n===1?'result':'results'}${n>80&&html.split('data-k').length>80?', showing the first 80':''}</p>${html}`:'<p role="status">Nothing found. Try a code such as A-424, or a name such as hinges.</p>';
+}
+// The phone's Back button closes search or zoom instead of leaving the catalogue.
+let then=null;const opened=()=>{try{history.pushState({over:1},'')}catch(e){}};
+function closeAll(){$('panel').hidden=true;$('zoom').hidden=true;$('sheet').innerHTML='';const f=then;then=null;f?.()}
+function dismiss(f){then=f||null;document.activeElement?.blur();if(history.state?.over)history.back();else closeAll()}
+addEventListener('popstate',()=>{if(!$('panel').hidden||!$('zoom').hidden)closeAll()});
+function openPanel(search){$('panel').hidden=false;opened();if(search){list();$('q').focus();$('q').select()}else{$('q').value='';list()}}
+$('find').onclick=()=>openPanel(true);$('menu').onclick=()=>openPanel(false);$('shut').onclick=()=>dismiss();$('q').oninput=list;
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,t=b.dataset.k?items[+b.dataset.k]:null;
+  dismiss(()=>{mark=t?{i,box:t.box}:null;if(shown().includes(i))paintMark();else jump(i)})};
 
-// Zoom
-let z=1,base=1;
-function setZ(n){const p=$('pan'),fx=(p.scrollLeft+p.clientWidth/2)/p.scrollWidth,fy=(p.scrollTop+p.clientHeight/2)/p.scrollHeight;
-  z=Math.max(1,Math.min(5,n));$('sheet').style.width=base*z+'px';
-  p.scrollLeft=fx*p.scrollWidth-p.clientWidth/2;p.scrollTop=fy*p.scrollHeight-p.clientHeight/2;
+// Zoom: pinching scales the sheet with a transform and sets its real size when the fingers lift.
+let z=1,base=1,zoomAt=0;const pan=$('pan'),sheet=$('sheet');
+function setZ(n,cx=pan.clientWidth/2,cy=pan.clientHeight/2){
+  const r=sheet.getBoundingClientRect(),p=pan.getBoundingClientRect(),fx=(cx+p.left-r.left)/r.width,fy=(cy+p.top-r.top)/r.height;
+  z=Math.max(1,Math.min(5,n));sheet.style.transform='';sheet.style.width=base*z+'px';
+  const q=sheet.getBoundingClientRect();pan.scrollLeft+=q.left+fx*q.width-p.left-cx;pan.scrollTop+=q.top+fy*q.height-p.top-cy;
   $('zminus').disabled=z<=1;$('zplus').disabled=z>=5}
-function openZ(){const s=shown();if(s[0]===88)return;$('zoom').hidden=false;
-  $('ztitle').textContent=s.map(label).join('–')+(s[0]>2&&s[0]<88?' · '+nameOf(s[0]):'');
-  $('sheet').innerHTML=s.map(i=>`<img alt="Catalogue page ${label(i)}" draggable="false" src="${src(i)}" style="aspect-ratio:1273/1800">`).join('');
-  const p=$('pan');base=Math.min(p.clientWidth,p.clientHeight*s.length*1273/1800);z=1;setZ(innerWidth>700?2:1.8);p.scrollTop=0;p.scrollLeft=s.length===1?(p.scrollWidth-p.clientWidth)/2:0;$('zshut').focus()}
-function shutZ(){$('zoom').hidden=true;$('zin').focus()}
-$('zin').onclick=openZ;$('zshut').onclick=shutZ;$('zplus').onclick=()=>setZ(z*1.35);$('zminus').onclick=()=>setZ(z/1.35);
-$('pan').addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z*(e.deltaY<0?1.15:.87))}},{passive:false});
-let drag=null,pinch=0;
-$('pan').onpointerdown=e=>{if(e.pointerType==='mouse'){drag=[e.clientX,e.clientY,$('pan').scrollLeft,$('pan').scrollTop];$('pan').setPointerCapture(e.pointerId)}};
-$('pan').onpointermove=e=>{if(drag){$('pan').scrollLeft=drag[2]+drag[0]-e.clientX;$('pan').scrollTop=drag[3]+drag[1]-e.clientY}};
-$('pan').onpointerup=$('pan').onpointercancel=()=>drag=null;
+function openZ(x,y){const s=shown();if(s[0]===88||!$('zoom').hidden)return;
+  if(typeof x!=='number'){x=.5;y=0;if(mark){x=mark.box[0]+mark.box[2]/2;y=mark.box[1];if(s.length===2)x=(x+s.indexOf(mark.i))/2}else if(s.length===2)x=0}
+  $('zoom').hidden=false;zoomAt=performance.now();opened();
+  $('ztitle').textContent=(/^\d/.test(label(s[0]))?'Page ':'')+s.map(label).join('–');
+  sheet.innerHTML=s.map(i=>`<img alt="Catalogue page ${label(i)}" draggable="false" src="${src(i,'pages')}" style="aspect-ratio:1273/1800;background-image:url(${src(i)})">`).join('');
+  base=Math.min(pan.clientWidth,pan.clientHeight*s.length*R);z=innerWidth>700?2:2.2;sheet.style.transform='';sheet.style.width=base*z+'px';
+  pan.scrollLeft=x*sheet.offsetWidth-pan.clientWidth/2;pan.scrollTop=y*sheet.offsetHeight-pan.clientHeight/2;
+  $('zminus').disabled=false;$('zplus').disabled=false}
+$('zin').onclick=()=>openZ();$('zshut').onclick=()=>dismiss();$('zplus').onclick=()=>setZ(z*1.4);$('zminus').onclick=()=>setZ(z/1.4);
+pan.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=pan.getBoundingClientRect();setZ(z*(e.deltaY<0?1.15:.87),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
+let hold=null,pinch=null;
+pan.onpointerdown=e=>{if(e.pointerType==='mouse'){hold=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop];pan.setPointerCapture(e.pointerId)}};
+pan.onpointermove=e=>{if(hold){pan.scrollLeft=hold[2]+hold[0]-e.clientX;pan.scrollTop=hold[3]+hold[1]-e.clientY}};
+pan.onpointerup=pan.onpointercancel=()=>hold=null;
 const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-$('pan').addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=gap(e.touches)/z},{passive:true});
-$('pan').addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){e.preventDefault();setZ(gap(e.touches)/pinch)}},{passive:false});
-$('pan').addEventListener('touchend',()=>pinch=0);
-
-// On a phone the library only turns a slowly dragged page once it crosses the far edge; a quarter of the page is enough here.
-let t0=null;
-$('stage').addEventListener('touchstart',e=>{t0=e.touches.length===1&&$('shift').contains(e.target)?[e.touches[0].clientX,Date.now(),cur]:null},{capture:true,passive:true});
-$('stage').addEventListener('touchend',e=>{if(!t0||spread)return;const dx=e.changedTouches[0].clientX-t0[0],slow=Date.now()-t0[1]>=250,was=t0[2];t0=null;
-  const c=book.getFlipController().getCalculation();if(c&&c.getPosition().x<=0)return; // the library completes this turn itself
-  if(slow&&Math.abs(dx)>$('shift').clientWidth/4)setTimeout(()=>{if(cur===was)step(dx<0?1:-1)},30)});
+pan.addEventListener('touchstart',e=>{if(e.touches.length===2){const r=sheet.getBoundingClientRect(),p=pan.getBoundingClientRect(),x=(e.touches[0].clientX+e.touches[1].clientX)/2,y=(e.touches[0].clientY+e.touches[1].clientY)/2;
+  pinch={g:gap(e.touches),k:1,ox:x-r.left,oy:y-r.top,x:x-p.left,y:y-p.top};sheet.style.transformOrigin=`${pinch.ox}px ${pinch.oy}px`}},{passive:true});
+pan.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();pinch.k=Math.max(1/z,Math.min(5/z,gap(e.touches)/pinch.g));sheet.style.transform=`scale(${pinch.k})`}},{passive:false});
+pan.addEventListener('touchend',e=>{
+  if(pinch){const p=pinch;pinch=null;const fx=p.ox/sheet.offsetWidth,fy=p.oy/sheet.offsetHeight;z*=p.k;sheet.style.transform='';sheet.style.transformOrigin='0 0';sheet.style.width=base*z+'px';
+    const q=sheet.getBoundingClientRect(),b=pan.getBoundingClientRect();pan.scrollLeft+=q.left+fx*q.width-b.left-p.x;pan.scrollTop+=q.top+fy*q.height-b.top-p.y;$('zminus').disabled=z<=1;$('zplus').disabled=z>=5}});
+pan.addEventListener('dblclick',()=>{if(performance.now()-zoomAt>600)dismiss()}); // the double tap that opened zoom must not close it
 
 // Controls
 for(const b of['prev','prev2'])$(b).onclick=()=>step(-1);
 for(const b of['next','next2'])$(b).onclick=()=>step(1);
 $('range').onchange=e=>jump(+e.target.value);
 $('range').oninput=e=>$('num').value=label(+e.target.value);
-$('num').onfocus=e=>e.target.select();
+$('num').onfocus=e=>{e.target.inputMode='numeric';e.target.select()};
 $('num').onblur=()=>setTimeout(update);
 $('go').onsubmit=e=>{e.preventDefault();const i=leafOf($('num').value);$('num').blur();i<0?say('Enter a page from 1 to 85'):jump(i)};
 if(document.fullscreenEnabled)$('full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say('Full screen is not available here'));else $('full').hidden=true;
-// On its own web address the page can share its own link; inside another site's frame it cannot.
-if(self===top&&navigator.clipboard){$('copy').hidden=false;$('copy').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say('Link copied'),()=>say('Copy the link from the address bar'))}
+$('share').onclick=async()=>{const url=location.href,i=shown()[0];
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Legal Hardware Catalogue 2027–28'+(i>2&&i<88?', page '+label(i):''),url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('Link copied')}catch(e){say('Copy the link from the address bar')}};
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('zoom').hidden)shutZ();else if(!$('panel').hidden)panel(false);return}
-  if(!$('zoom').hidden){if(e.key==='+'||e.key==='=')setZ(z*1.35);if(e.key==='-')setZ(z/1.35);return}
-  if(!$('panel').hidden||/INPUT/.test(e.target.tagName))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown')step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Home')jump(0);else if(e.key==='End')jump(89)});
+  const over=!$('zoom').hidden||!$('panel').hidden;
+  if(e.key==='Escape'&&over)return dismiss();
+  if(!$('zoom').hidden){if(e.key==='+'||e.key==='=')setZ(z*1.4);if(e.key==='-')setZ(z/1.4);return}
+  if(over||/INPUT/.test(e.target.tagName))return;
+  if(e.key==='/'){e.preventDefault();openPanel(true)}
+  else if(e.key==='ArrowRight'||e.key==='PageDown')step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Home')jump(0);else if(e.key==='End')jump(89)});
 const fromHash=()=>leafOf(location.hash.slice(1).replace('page-',''));
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&!shown().includes(i))jump(i)});
-let rt;const sizeWatch=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)});
-fetch('codes.json').then(r=>r.json()).catch(()=>[]).then(d=>{data=d;for(const x of d)bg[x.p]=x.bg;last=cur=Math.max(0,fromHash());build();sizeWatch.observe($('stage'))});
+let rt;const sizeWatch=new ResizeObserver(()=>{if(document.activeElement===$('num')||document.activeElement===$('q'))return;clearTimeout(rt);rt=setTimeout(build,120)});
+if(history.state?.over)try{history.replaceState(null,'')}catch(e){}
+cur=Math.max(0,fromHash());build();sizeWatch.observe(stage);
+fetch('codes.json?v=2').then(r=>r.json()).then(d=>{data=d;index();document.querySelectorAll('#shift .page').forEach(p=>{const n=info[+p.dataset.leaf];if(n)p.style.background=n.bg});if(!$('panel').hidden)list()}).catch(()=>{});
 }
 </script>
 </body>
