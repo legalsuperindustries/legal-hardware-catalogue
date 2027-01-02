@@ -36,15 +36,17 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 [hidden]{display:none!important}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Top */
-.top{flex:none;background:#fff;display:flex;align-items:center;gap:8px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));z-index:6}
-.top img{height:44px;width:auto;display:block}
+.top{flex:none;background:#fff;display:flex;align-items:center;gap:8px;padding:5px 16px;padding-top:calc(5px + env(safe-area-inset-top,0px));z-index:6}
+.top img{height:40px;width:auto;display:block}
 #find{flex:1;max-width:520px;margin:0 auto;justify-content:flex-start;height:46px;padding:0 16px;border:2px solid var(--navy);border-radius:23px;background:#fff;color:var(--soft)}
 #find svg{color:var(--navy)}
 #find:hover{background:var(--paper)}
 /* Book */
 #stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #stage{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 45%,#e6dccb,#cfc2ac)}
-#shift{position:absolute;left:0;top:0;will-change:transform}
+#cam{position:absolute;inset:0;transform-origin:0 0}
+#shift{position:absolute;left:0;top:0}
+#zin.on .plus,.sht{display:none}
 #fly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #sl,#sr{position:absolute;top:0;width:50%;height:100%}#sr{left:50%}
 .page{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
@@ -63,7 +65,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .side{position:absolute;top:50%;margin-top:-28px;width:48px;height:56px;background:var(--navy);color:#fff;z-index:5}
 #prev{left:12px}#next{right:12px}
 /* Bottom */
-.foot{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+.foot{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:3px 12px;padding-bottom:calc(3px + env(safe-area-inset-bottom,0px));z-index:6}
 .foot form{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #num{width:76px;height:44px;border:0;border-radius:8px;background:#fff;color:var(--ink);text-align:center;font-size:16px;font-weight:600}
 #range{flex:1;max-width:420px;height:44px;accent-color:var(--gold)}
@@ -85,42 +87,36 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row span{flex:1;font-weight:600}.row small{display:block;font-weight:400;font-size:14px;line-height:1.4;color:var(--soft)}
 .row em{font-style:normal;font-size:14px;white-space:nowrap;color:var(--soft)}
 .row:hover,.card:hover{background:#f6eedf}
-/* Zoom */
-#zoom{position:fixed;inset:0;z-index:30;background:#20303c;display:flex;flex-direction:column}
-#zoom .zb{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:4px;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
-#ztitle{margin:0 auto 0 4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#pan{flex:1;overflow:auto;cursor:grab;overscroll-behavior:contain;touch-action:pan-x pan-y}
-#sheet{display:flex;margin:0 auto;transform-origin:0 0}
-#sheet img{width:0;flex:1;display:block;object-fit:contain;background:#fff center/contain no-repeat;user-select:none;-webkit-user-select:none}
 #msg{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:40;width:max-content;max-width:calc(100% - 32px)}
 @media(min-width:701px){.slim{display:none!important}.foot .wide{display:inline-flex}}
 @media(max-width:700px){
  .side,.wide{display:none!important}
- .top{flex-wrap:wrap;padding-inline:12px;row-gap:8px;padding-bottom:10px;justify-content:space-between}
- .top img{height:42px;margin-right:auto}
- #down,#share{padding:0 7px;gap:6px;font-size:15px}
- #find{order:5;flex:0 0 100%;max-width:none}
+ .top{gap:4px;padding:3px 8px 3px 10px;padding-top:calc(3px + env(safe-area-inset-top,0px))}
+ .top img{height:34px;margin-right:4px}
+ #down span,#share span,.lng{display:none}.sht{display:inline}
+ #find{height:40px;padding:0 12px;max-width:none}
  .foot{justify-content:space-between;gap:2px;padding-inline:6px}
- .tab{flex-direction:column;gap:1px;height:52px;min-width:68px;font-size:13px;line-height:1.2;padding:0 4px}
+ .tab{flex-direction:column;gap:1px;height:46px;min-width:68px;font-size:13px;line-height:1.2;padding:0 4px}
  .foot form{gap:6px;font-size:14px}#num{width:56px;padding:0}
  .foot label{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mark,#hint svg{animation:none}}
-@media (max-width:359px){#down,#share{font-size:13px;gap:4px;padding:0 4px}#down svg,#share svg{width:18px;height:18px}}
+
+@media(max-height:480px){.top{padding-block:0}.top img{height:32px}#find{height:36px}.foot{padding-block:0}.tab{height:42px}}
 </style>
 </head>
 <body>
 <h1>Legal Hardware Catalogue 2027–28</h1>
 <header class="top">
   <img src="logo.webp" alt="Legal, Open With Elegance" width="115" height="44">
-  <button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search item code or name</button>
-  <a id="down" class="btn" href="Legal-Hardware-Catalogue-2027-28.pdf?v=6" download="Legal-Hardware-Catalogue-2027-28.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
-  <button id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/></svg>Share</button>
+  <button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><span class="lng">Search item code or name</span><span class="sht">Search</span></button>
+  <a id="down" class="btn" aria-label="Download PDF" href="Legal-Hardware-Catalogue-2027-28.pdf?v=6" download="Legal-Hardware-Catalogue-2027-28.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download</span></a>
+  <button id="share" aria-label="Share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/></svg><span>Share</span></button>
   <button id="full" class="wide" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </header>
 <main id="stage">
   <button id="prev" class="side" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="shift" class="sl0"><canvas id="pile" aria-hidden="true"></canvas><div id="sl"></div><div id="sr"></div></div>
+  <div id="cam"><div id="shift" class="sl0"><canvas id="pile" aria-hidden="true"></canvas><div id="sl"></div><div id="sr"></div></div></div>
   <canvas id="fly" aria-hidden="true"></canvas>
   <div id="hint" hidden><svg viewBox="0 0 24 24"><path d="M9 12V4.5a1.5 1.5 0 0 1 3 0V11l5.2 1a2.2 2.2 0 0 1 1.8 2.5L18.3 19a3 3 0 0 1-3 2.500H12a4 4 0 0 1-3-1.400L5 15.500a1.500 1.500 0 0 1 2.200-2L9 15"/></svg>Swipe right<svg class="go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
   <button id="next" class="side" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -131,19 +127,12 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   <input id="range" class="wide" type="range" min="0" max="87" value="0" aria-label="Move through the catalogue">
   <form id="go"><label for="num">Page</label><input id="num" autocomplete="off" enterkeyhint="go" aria-label="Page number"><span>of 84</span></form>
   <button id="next2" class="slim" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button id="zin" class="tab"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg><span>Zoom</span></button>
+  <button id="zin" class="tab"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg><span>Zoom</span></button>
 </nav>
 <aside id="panel" hidden aria-label="Search and products">
   <header><div class="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="A-424, hinges, brass handle" aria-label="Search item code or name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div id="list"></div>
 </aside>
-<div id="zoom" hidden role="dialog" aria-label="Zoomed page">
-  <div class="zb"><div id="ztitle"></div>
-    <button id="zminus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-    <button id="zplus" aria-label="Zoom in more"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-    <button id="zshut" aria-label="Close zoom"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <div id="pan"><div id="sheet"></div></div>
-</div>
 <div id="msg" hidden role="status"></div>
 <script>
 {
@@ -196,21 +185,51 @@ const pages=new Map();let w=0,h=0,top=0,spine=0,fly=null,raf=0,tok=0,dpr=1;
 const pageOf=i=>{let d=pages.get(i);if(!d){d=leaf(i,true);pages.set(i,d);d.firstChild?.decode?.().catch(()=>{})}return d};
 // What lies on the left and on the right when the book is open at c. On a phone the left side is the page just turned.
 const sides=c=>spread?(c===0?[-1,0]:c>=BACK?[BACK,-1]:[c,c+1]):[c===0?-1:c===1?END:before(c),c];
-const spineAt=c=>{const W=stage.clientWidth;return Math.round(spread?W/2+(c===0?-w/2:c>=BACK?w/2:0):c===0?(W-w)/2:Math.max(W-w-10,(W-w)/2))};
-function place(x){spine=x;shift.style.transform=`translate3d(${x-w}px,${top}px,0)`}
+const spineAt=c=>{const W=stage.clientWidth;return Math.round(spread?W/2+(c===0?-w/2:c>=BACK?w/2:0):c===0?(W-w)/2:Math.max(W-w-5,(W-w)/2))};
+function place(x){spine=x;seat()}
 function lay(s){['sl','sr'].forEach((id,k)=>{const el=$(id),d=s[k]<0?null:pageOf(s[k]);if(el.firstChild!==d)d?el.replaceChildren(d):el.replaceChildren();el.parentNode.classList.toggle(id+'0',!d)})}
+// Zoom happens on the open catalogue itself. cam = scale and offset on screen; while fingers move only a transform
+// changes, and when they stop the book is laid out at its real new size, so text stays sharp.
+const MAXZ=4,cam={z:1,x:0,y:0,c:1,cx:0,cy:0};let camRaf=0;
+const seat=()=>{shift.style.transform=`translate(${cam.cx+(spine-w)*cam.c}px,${cam.cy+top*cam.c}px)`};
+function bounds(z){const W=stage.clientWidth,H=stage.clientHeight,s=sides(cur),x0=spread?(s[0]<0?spine:spine-w):0,x1=spread?(s[1]<0?spine:spine+w):W;
+  const r=(a,b,L)=>(b-a)*z>L?[L-b*z,-a*z]:[L/2-(a+b)/2*z,L/2-(a+b)/2*z];return[...r(x0,x1,W),...r(top,top+h,H)]}
+const held=(x,y,z)=>{const[a,b,c,d]=bounds(z);return[Math.max(a,Math.min(b,x)),Math.max(c,Math.min(d,y))]};
+function look(){const s=cam.z/cam.c;$('cam').style.transform=`translate(${cam.x-s*cam.cx}px,${cam.y-s*cam.cy}px) scale(${s})`}
+function commit(){
+  if(cam.z<1.02){cam.z=1;cam.x=cam.y=0}
+  cam.c=cam.z;cam.cx=cam.x;cam.cy=cam.y;const c=cam.c,P=44;
+  shift.style.width=2*w*c+'px';shift.style.height=h*c+'px';
+  $('pile').style.cssText=`left:${-P*c}px;top:${-P*c}px;width:${(2*w+2*P)*c}px;height:${(h+2*P)*c}px`;clips();seat();$('cam').style.transform='';
+  const on=c>1;$('zin').classList.toggle('on',on);$('zin').lastElementChild.textContent=on?'Zoom out':'Zoom';
+  if(c>1.15)for(const m of document.querySelectorAll('#shift .page img')){const i=+m.dataset.i,u=src(i,'pages');if(m.dataset.big||!shown().includes(i))continue;m.dataset.big=1;
+    const b=new Image();b.src=u;b.decode().then(()=>{m.src=u}).catch(()=>{delete m.dataset.big})}
+}
+function camTo(z,x,y,ms=240,then){ // glide to a view, then settle
+  cancelAnimationFrame(camRaf);[x,y]=z<=1.02?[0,0]:held(x,y,z);if(z<=1.02)z=1;
+  const a={...cam},done=()=>{cam.z=z;cam.x=x;cam.y=y;commit();then?.()};if(calm||!ms)return done();let t0=0;
+  const go=now=>{t0=t0||now;const p=Math.min(1,(now-t0)/ms),e=1-(1-p)**3;if(p>=1){camRaf=0;return done()}
+    cam.z=a.z+(z-a.z)*e;cam.x=a.x+(x-a.x)*e;cam.y=a.y+(y-a.y)*e;look();camRaf=requestAnimationFrame(go)};camRaf=requestAnimationFrame(go);
+}
+const zoomAt=(z,px,py,ms)=>{const k=Math.max(1,Math.min(MAXZ,z));camTo(k,px-(px-cam.x)/cam.z*k,py-(py-cam.y)/cam.z*k,ms)};
+const unzoom=()=>{if(cam.z!==1||cam.c!==1||camRaf){cancelAnimationFrame(camRaf);camRaf=0;cam.z=1;cam.x=cam.y=0;commit()}};
+function zoomButton(){if(cam.z>1)return camTo(1,0,0);settleNow();
+  let x=stage.clientWidth/2,y=top+h*.25;if(mark){const s=sides(cur),l=mark.i===s[1]?spine:spine-w;x=l+(mark.box[0]+mark.box[2]/2)*w;y=top+(mark.box[1]+mark.box[3]/2)*h}
+  const z=2.2;camTo(z,stage.clientWidth/2-x*z,stage.clientHeight/2-y*z)}
+
 // Light on an open page: dark in the fold, a little falling off at the outer edge.
 const FOLD=[[0,.46],[.01,.3],[.035,.15],[.08,.05],[.15,0],[.9,0],[1,.06]];
 for(const [v,a] of[['--fr',90],['--fl',270]])document.documentElement.style.setProperty(v,`linear-gradient(${a}deg,${FOLD.map(([p,o])=>`rgba(40,28,16,${o}) ${p*100}%`)})`);
 // Near the fold the paper sinks, so its top and bottom edges curve inwards there.
 const DIP=.13,dipAt=q=>q<DIP?h*.011*(1-q/DIP)**2:0;
-function clip(el,left,on){if(!on){el.style.clipPath='';return}
-  const a=[],b=[];for(let k=0;k<=12;k++){const q=DIP*k/12,x=left?w-q*w:q*w,d=dipAt(q);a.push(`${x}px ${d}px`);b.unshift(`${x}px ${h-d}px`)}
-  const X=left?0:w;el.style.clipPath=`polygon(${[...a,`${X}px 0px`,`${X}px ${h}px`,...b]})`}
+let opened2=false;const clips=()=>{clip($('sl'),true,opened2);clip($('sr'),false,opened2)};
+function clip(el,left,on){const c=cam.c;if(!on){el.style.clipPath='';return}
+  const a=[],b=[];for(let k=0;k<=12;k++){const q=DIP*k/12,x=(left?w-q*w:q*w)*c,d=dipAt(q)*c;a.push(`${x}px ${d}px`);b.unshift(`${x}px ${h*c-d}px`)}
+  const X=left?0:w*c;el.style.clipPath=`polygon(${[...a,`${X}px 0px`,`${X}px ${h*c}px`,...b]})`}
 function pile(s){ // the sheets lying under each side: each one shows a sliver at the outer and lower edge
   const c=$('pile'),g=c.getContext('2d'),P=44,open=s[0]>=0&&s[1]>=0;c.width=(2*w+2*P)*dpr;c.height=(h+2*P)*dpr;
   c.style.cssText=`left:${-P}px;top:${-P}px;width:${2*w+2*P}px;height:${h+2*P}px`;g.scale(dpr,dpr);g.translate(P+w,P);
-  clip($('sl'),true,open);clip($('sr'),false,open);
+  opened2=open;clips();
   const at=s[1]>=0?s[1]:s[0],max=spread?9:5;
   const path=(d,x,y)=>{g.beginPath();for(let k=12;k>=0;k--){const q=DIP*k/12;g[k===12?'moveTo':'lineTo'](d*q*w,open?dipAt(q):0)}
     for(let k=0;k<=12;k++){const q=DIP*k/12;g.lineTo(d*q*w,h-(open?dipAt(q):0)+y*(open?k/12:1))}g.lineTo(d*(w+x),h+y);g.lineTo(d*(w+x),x?.8:0);g.closePath()};
@@ -283,52 +302,83 @@ const both=p=>p<.5?2*p*p:1-2*(1-p)*(1-p), out=p=>1-(1-p)**2.4;
 const settleNow=()=>{if(fly)end(fly.done??false)};
 function flip(to){settleNow();if(to<0||to===cur)return;begin(to);glide(true,spread?900:760,both)}
 const nextOf=c=>!spread?after(c):c===0?1:c>=BACK?-1:c+2, prevOf=c=>!spread?before(c):c<=0?-1:c===1?0:c-2;
-function step(d){settleNow();flip(d>0?nextOf(cur):prevOf(cur))}
+function step(d){settleNow();const go=()=>flip(d>0?nextOf(cur):prevOf(cur));cam.z>1?camTo(1,0,0,200,go):(unzoom(),go())}
 function jump(i){ // any distance is one turn of the book; wait a moment for the new pages
   if(i<0)return;i=Math.min(BACK,i);if(spread&&i>0&&i<BACK)i-=(i+1)%2;
-  settleNow();if(i===cur)return update();const k=++tok,need=sides(i).filter(n=>n>=0&&n!==END).map(n=>pageOf(n).firstChild.decode().catch(()=>{}));
+  settleNow();unzoom();if(i===cur)return update();const k=++tok,need=sides(i).filter(n=>n>=0&&n!==END).map(n=>pageOf(n).firstChild.decode().catch(()=>{}));
   Promise.race([Promise.all(need),new Promise(r=>setTimeout(r,600))]).then(()=>{if(k===tok)flip(i)});
 }
 
-let drag=null,tap=null,frame=0;const fingers=new Map();
-const where=e=>{const r=stage.getBoundingClientRect(),s=sides(cur),two=spread&&s[0]>=0&&s[1]>=0,l=spread&&s[0]>=0?spine-w:spine;return[(e.clientX-r.left-l)/(two?2*w:w),(e.clientY-r.top-top)/h]};
+let drag=null,pan=null,pinch=null,tap=null,frame=0;const fingers=new Map();
+const at=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const where=e=>{const[x,y]=at(e),s=sides(cur),two=spread&&s[0]>=0&&s[1]>=0,l=spread&&s[0]>=0?spine-w:spine;return[(x-l)/(two?2*w:w),(y-top)/h]};
+const grip=(id,p,t,moved)=>{const b=bounds(cam.z);return{id,x:p[0],y:p[1],cx:cam.x,cy:cam.y,t,lx:p[0],ly:p[1],lt:t,vx:0,vy:0,moved,atR:cam.x<=b[0]+2,atL:cam.x>=b[1]-2}};
 stage.addEventListener('pointerdown',e=>{
   if(e.target.closest('button')||e.button)return;
-  fingers.set(e.pointerId,1);
-  if(fingers.size===2){if(fly)end(false);drag=null;tap=null;fingers.clear();return openZ(...where(e))}
+  const p=at(e);fingers.set(e.pointerId,p);try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  if(fingers.size>2)return;
+  cancelAnimationFrame(camRaf);camRaf=0;
+  if(fingers.size===2){ // two fingers: zoom the catalogue around the point between them
+    if(fly)end(false);drag=pan=tap=null;const[a,b]=[...fingers.values()],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    pinch={g:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),z:cam.z,bx:(m[0]-cam.x)/cam.z,by:(m[1]-cam.y)/cam.z};return}
   settleNow();tok++;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0,dx:0,on:false};
-  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+  if(cam.z>1)pan=grip(e.pointerId,p,e.timeStamp,false);
+  else drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0,dx:0,on:false};
 });
+const soon=f=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;f()})};
 stage.addEventListener('pointermove',e=>{
+  if(!fingers.has(e.pointerId))return;const p=at(e);fingers.set(e.pointerId,p);
+  if(pinch){const[a,b]=[...fingers.values()];if(!b)return;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    let z=pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.g;z=z<1?1-(1-z)*.35:z>MAXZ?MAXZ+(z-MAXZ)*.2:z;
+    cam.z=z;cam.x=m[0]-pinch.bx*z;cam.y=m[1]-pinch.by*z;return soon(()=>{if(pinch)look()})}
+  if(pan&&e.pointerId===pan.id){const dx=p[0]-pan.x,dy=p[1]-pan.y,dt=e.timeStamp-pan.lt;if(!pan.moved&&Math.hypot(dx,dy)<6)return;pan.moved=true;
+    if(dt>0){pan.vx=.6*(p[0]-pan.lx)/dt+.4*pan.vx;pan.vy=.6*(p[1]-pan.ly)/dt+.4*pan.vy;pan.lx=p[0];pan.ly=p[1];pan.lt=e.timeStamp}
+    const x=pan.cx+dx,y=pan.cy+dy,[hx,hy]=held(x,y,cam.z);cam.x=hx+(x-hx)*.3;cam.y=hy+(y-hy)*.3;return soon(()=>{if(pan)look()})}
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dt=e.timeStamp-drag.lt;
   if(dt>0){drag.v=.6*(e.clientX-drag.lx)/dt+.4*drag.v;drag.lx=e.clientX;drag.lt=e.timeStamp}
   if(!drag.on){if(Math.abs(dx)<7)return;drag.dir=dx<0||cur===0?1:-1;drag.m=dx>0&&cur===0?-1:1;const to=drag.dir>0?nextOf(cur):prevOf(cur);if(to<0)return;drag.on=true;drag.x+=dx<0?-7:7;begin(to)}
   drag.dx=(e.clientX-drag.x)*drag.m;
-  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!drag?.on||!fly)return;const k=spread?1.5:2;fly.t=timeFor(Math.max(-w,Math.min(w,fly.dir*w+drag.dx*k)),fly.k);draw()});
+  soon(()=>{if(!drag?.on||!fly)return;const k=spread?1.5:2;fly.t=timeFor(Math.max(-w,Math.min(w,fly.dir*w+drag.dx*k)),fly.k);draw()});
 });
 function lift(e){
-  fingers.delete(e.pointerId);if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;
+  if(!fingers.delete(e.pointerId))return;
+  if(pinch){if(fingers.size>1)return;pinch=null;
+    if(cam.z<1.12){pan=null;return camTo(1,0,0,200)}
+    const[id,p]=[...fingers][0]||[];const z=Math.min(MAXZ,cam.z),[x,y]=held(cam.x,cam.y,z);
+    if(id!==undefined){cam.z=z;cam.x=x;cam.y=y;commit();pan=grip(id,p,e.timeStamp,true);return}
+    return camTo(z,x,y,160)}
+  if(pan&&e.pointerId===pan.id){const g=pan,p=at(e),dx=p[0]-g.x,dy=p[1]-g.y;pan=null;
+    if(!g.moved){if(e.type==='pointerup'&&e.timeStamp-g.t<400){if(tap&&e.timeStamp-tap<350){tap=null;camTo(1,0,0)}else tap=e.timeStamp}return}
+    // A swipe past the side edge of a zoomed page turns it
+    if(e.type==='pointerup'&&Math.abs(dx)>60&&Math.abs(dx)>1.4*Math.abs(dy)&&(dx<0?g.atR:g.atL)&&(dx<0?nextOf(cur):prevOf(cur))>=0)return step(dx<0?1:-1);
+    const k=e.timeStamp-g.lt>80?0:170;return camTo(cam.z,cam.x+g.vx*k,cam.y+g.vy*k,k?340:160)}
+  if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;
   if(g.on){if(!fly)return;g.v*=g.m;
     const go=e.type==='pointerup'&&(g.v*g.dir<-.3||(g.dx*g.dir<-w*.24&&g.v*g.dir<.2)),left=Math.abs(fly.t-((fly.dir>0)===go?1:0));
     return glide(go,180+460*left,out)}
   if(e.type!=='pointerup'||Math.abs(e.clientX-g.x)>10||Math.abs(e.clientY-g.y)>10||e.timeStamp-g.t>400)return;
   // Tap the cover to open it, a page edge to turn, twice in the middle to zoom.
   const [x,y]=where(e);if(cur===0)return step(1);if(y<0||y>1)return;
-  if(x<.16)return step(-1);if(x>.84)return step(1);
-  if(tap&&e.timeStamp-tap<350){tap=null;openZ(x,y)}else tap=e.timeStamp;
+  if(x<.14)return step(-1);if(x>.86)return step(1);
+  if(tap&&e.timeStamp-tap<350){tap=null;zoomAt(2.4,...at(e))}else tap=e.timeStamp;
 }
 stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
+// Trackpad pinch and Ctrl + wheel zoom; a plain wheel moves around a zoomed page.
+let wheelEnd;stage.addEventListener('wheel',e=>{
+  if(!e.ctrlKey&&cam.z===1)return;e.preventDefault();settleNow();cancelAnimationFrame(camRaf);camRaf=0;
+  if(e.ctrlKey){const[px,py]=at(e),z=Math.max(1,Math.min(MAXZ,cam.z*Math.exp(-Math.max(-40,Math.min(40,e.deltaY))*.008)));cam.x=px-(px-cam.x)/cam.z*z;cam.y=py-(py-cam.y)/cam.z*z;cam.z=z}
+  else{cam.x-=e.shiftKey?e.deltaY:e.deltaX;cam.y-=e.shiftKey?0:e.deltaY}
+  [cam.x,cam.y]=held(cam.x,cam.y,cam.z);look();clearTimeout(wheelEnd);wheelEnd=setTimeout(commit,160)},{passive:false});
 
 function build(){
-  const W=stage.clientWidth,H=stage.clientHeight,wide=W>700,availH=H-(wide?44:24),two=(W-136)/2>=availH*R*.62&&W>620;
+  const W=stage.clientWidth,H=stage.clientHeight,wide=W>700,availH=H-(wide?20:10),two=(W-136)/2>=availH*R*.62&&W>620;
   // On a phone part of the turned page stays in view on the left.
-  const nw=Math.floor(Math.min(availH*R,two?(W-150)/2:W-Math.round(W*.115)-10)),key=nw+'x'+W+'x'+H+two;
-  if(key===size||nw<80)return;size=key;cancelAnimationFrame(raf);fly=null;drag=null;spread=two;w=nw;h=Math.floor(w/R);top=Math.round((H-h)/2);
+  const nw=Math.floor(Math.min(availH*R,two?(W-150)/2:W-Math.round(W*.045)-5)),key=nw+'x'+W+'x'+H+two;
+  if(key===size||nw<80)return;size=key;cancelAnimationFrame(raf);cancelAnimationFrame(camRaf);camRaf=0;fly=drag=pan=pinch=null;fingers.clear();Object.assign(cam,{z:1,x:0,y:0});spread=two;w=nw;h=Math.floor(w/R);top=Math.round((H-h)/2);
   const need=w*Math.min(3,devicePixelRatio||1)>1150?'m':'s';if(need!==dir){dir=need;pages.clear()}
   dpr=Math.min(2,devicePixelRatio||1);fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);
-  shift.style.width=2*w+'px';shift.style.height=h+'px';
+  commit();
   if(two&&cur>0&&cur<BACK)cur-=(cur+1)%2;
   rest();update();
 }
@@ -366,44 +416,16 @@ function list(){
 }
 // The phone's Back button closes search or zoom instead of leaving the catalogue.
 let then=null;const opened=()=>{try{history.pushState({over:1},'')}catch(e){}};
-function closeAll(){$('panel').hidden=true;$('zoom').hidden=true;$('sheet').innerHTML='';const f=then;then=null;f?.()}
+function closeAll(){$('panel').hidden=true;const f=then;then=null;f?.()}
 function dismiss(f){then=f||null;document.activeElement?.blur();if(history.state?.over)history.back();else closeAll()}
-addEventListener('popstate',()=>{if(!$('panel').hidden||!$('zoom').hidden)closeAll()});
+addEventListener('popstate',()=>{if(!$('panel').hidden)closeAll()});
 function openPanel(search){$('panel').hidden=false;opened();if(search){list();$('q').focus();$('q').select()}else{$('q').value='';list()}}
 $('find').onclick=()=>openPanel(true);$('menu').onclick=()=>openPanel(false);$('shut').onclick=()=>dismiss();$('q').oninput=list;
 $('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,t=b.dataset.k?items[+b.dataset.k]:null;
   dismiss(()=>{mark=t?{i,box:t.box}:null;if(shown().includes(i))paintMark();else jump(i)})};
 
-// Zoom: pinching scales the sheet with a transform and sets its real size when the fingers lift.
-let z=1,base=1,zoomAt=0;const pan=$('pan'),sheet=$('sheet');
-function setZ(n,cx=pan.clientWidth/2,cy=pan.clientHeight/2){
-  const r=sheet.getBoundingClientRect(),p=pan.getBoundingClientRect(),fx=(cx+p.left-r.left)/r.width,fy=(cy+p.top-r.top)/r.height;
-  z=Math.max(1,Math.min(5,n));sheet.style.transform='';sheet.style.width=base*z+'px';
-  const q=sheet.getBoundingClientRect();pan.scrollLeft+=q.left+fx*q.width-p.left-cx;pan.scrollTop+=q.top+fy*q.height-p.top-cy;
-  $('zminus').disabled=z<=1;$('zplus').disabled=z>=5}
-function openZ(x,y){const s=shown();if(!$('zoom').hidden)return;
-  if(typeof x!=='number'){x=.5;y=0;if(mark){x=mark.box[0]+mark.box[2]/2;y=mark.box[1];if(s.length===2)x=(x+s.indexOf(mark.i))/2}else if(s.length===2)x=0}
-  $('zoom').hidden=false;zoomAt=performance.now();opened();
-  $('ztitle').textContent=(/^\d/.test(label(s[0]))?'Page ':'')+s.map(label).join('–');
-  sheet.innerHTML=s.map(i=>`<img alt="Catalogue page ${label(i)}" draggable="false" src="${src(i,'pages')}" style="aspect-ratio:1273/1800;background-image:url(${src(i)})">`).join('');
-  base=Math.min(pan.clientWidth,pan.clientHeight*s.length*R);z=innerWidth>700?2:2.2;sheet.style.transform='';sheet.style.width=base*z+'px';
-  pan.scrollLeft=x*sheet.offsetWidth-pan.clientWidth/2;pan.scrollTop=y*sheet.offsetHeight-pan.clientHeight/2;
-  $('zminus').disabled=false;$('zplus').disabled=false}
-$('zin').onclick=()=>openZ();$('zshut').onclick=()=>dismiss();$('zplus').onclick=()=>setZ(z*1.4);$('zminus').onclick=()=>setZ(z/1.4);
-pan.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=pan.getBoundingClientRect();setZ(z*(e.deltaY<0?1.15:.87),e.clientX-r.left,e.clientY-r.top)}},{passive:false});
-let hold=null,pinch=null;
-pan.onpointerdown=e=>{if(e.pointerType==='mouse'){hold=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop];pan.setPointerCapture(e.pointerId)}};
-pan.onpointermove=e=>{if(hold){pan.scrollLeft=hold[2]+hold[0]-e.clientX;pan.scrollTop=hold[3]+hold[1]-e.clientY}};
-pan.onpointerup=pan.onpointercancel=()=>hold=null;
-const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-pan.addEventListener('touchstart',e=>{if(e.touches.length===2){const r=sheet.getBoundingClientRect(),p=pan.getBoundingClientRect(),x=(e.touches[0].clientX+e.touches[1].clientX)/2,y=(e.touches[0].clientY+e.touches[1].clientY)/2;
-  pinch={g:gap(e.touches),k:1,ox:x-r.left,oy:y-r.top,x:x-p.left,y:y-p.top};sheet.style.transformOrigin=`${pinch.ox}px ${pinch.oy}px`}},{passive:true});
-pan.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();pinch.k=Math.max(1/z,Math.min(5/z,gap(e.touches)/pinch.g));sheet.style.transform=`scale(${pinch.k})`}},{passive:false});
-pan.addEventListener('touchend',e=>{
-  if(pinch){const p=pinch;pinch=null;const fx=p.ox/sheet.offsetWidth,fy=p.oy/sheet.offsetHeight;z*=p.k;sheet.style.transform='';sheet.style.transformOrigin='0 0';sheet.style.width=base*z+'px';
-    const q=sheet.getBoundingClientRect(),b=pan.getBoundingClientRect();pan.scrollLeft+=q.left+fx*q.width-b.left-p.x;pan.scrollTop+=q.top+fy*q.height-b.top-p.y;$('zminus').disabled=z<=1;$('zplus').disabled=z>=5}});
-pan.addEventListener('dblclick',()=>{if(performance.now()-zoomAt>600)dismiss()}); // the double tap that opened zoom must not close it
+$('zin').onclick=zoomButton;
 
 // Controls
 for(const b of['prev','prev2'])$(b).onclick=()=>step(-1);
@@ -418,11 +440,12 @@ $('share').onclick=async()=>{const url=location.href,i=shown()[0];
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Legal Hardware Catalogue 2027–28'+(i>2&&i<BACK?', page '+label(i):''),url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);say('Link copied')}catch(e){say('Copy the link from the address bar')}};
 addEventListener('keydown',e=>{
-  const over=!$('zoom').hidden||!$('panel').hidden;
+  const over=!$('panel').hidden;
   if(e.key==='Escape'&&over)return dismiss();
-  if(!$('zoom').hidden){if(e.key==='+'||e.key==='=')setZ(z*1.4);if(e.key==='-')setZ(z/1.4);return}
   if(over||/INPUT/.test(e.target.tagName))return;
-  if(e.key==='/'){e.preventDefault();openPanel(true)}
+  if(e.key==='Escape')camTo(1,0,0);
+  else if(e.key==='+'||e.key==='=')zoomAt(cam.z*1.4,stage.clientWidth/2,stage.clientHeight/2);else if(e.key==='-')zoomAt(cam.z/1.4,stage.clientWidth/2,stage.clientHeight/2);
+  else if(e.key==='/'){e.preventDefault();openPanel(true)}
   else if(e.key==='ArrowRight'||e.key==='PageDown')step(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);else if(e.key==='Home')jump(0);else if(e.key==='End')jump(BACK)});
 const fromHash=()=>leafOf(location.hash.slice(1).replace('page-',''));
 addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&!shown().includes(i))jump(i)});
