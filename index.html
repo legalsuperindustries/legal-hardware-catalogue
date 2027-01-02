@@ -39,16 +39,12 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sl,#sr{position:absolute;top:0;width:50%;height:100%}#sr{left:50%}
 .page{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
 .page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
-.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(30,20,10,.34),rgba(30,20,10,.14) 3%,rgba(30,20,10,0) 12%)}
-#sl .page::after{background:linear-gradient(270deg,rgba(30,20,10,.34),rgba(30,20,10,.14) 3%,rgba(30,20,10,0) 12%)}
-.end{background:var(--navy)}
-/* Cover boards and the edges of the stacked pages */
-.board{position:absolute;top:-5px;bottom:-5px;width:calc(50% + 9px);background:#12222e;box-shadow:0 12px 26px #3b2c1780,0 2px 5px #3b2c1766;transition:opacity .2s}
-.bl{right:50%;border-radius:5px 0 0 5px}.br{left:50%;border-radius:0 5px 5px 0}
-.sl0 .bl,.sr0 .br{opacity:0}
-.sl0 .br,.sr0 .bl{width:calc(50% + 4px)}
-#el,#er{position:absolute;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#fffdf8 0 1px,#c9bda6 1px 2px)}
-#el{right:100%}#er{left:100%}.sl0 #el,.sr0 #er{display:none}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--fr)}
+#sl .page::after{background:var(--fl)}
+.page[data-leaf="0"]::after,.page[data-leaf="89"]::after{opacity:.35}
+.end{background:#f6f1e6}
+/* The sheets under the open pages and the shadow on the table are drawn on #pile */
+#pile{position:absolute;pointer-events:none}
 .mark{position:absolute;border:3px solid #c8102e;border-radius:8px;box-shadow:0 0 0 4px #ffffffb3;pointer-events:none;animation:mark .5s ease 3}
 @keyframes mark{50%{transform:scale(1.25)}}
 .side{position:absolute;top:50%;margin-top:-28px;width:48px;height:56px;background:var(--navy);color:#fff;z-index:5}
@@ -111,7 +107,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </header>
 <main id="stage">
   <button id="prev" class="side" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="shift" class="sl0"><div class="board bl"></div><div class="board br"></div><div id="el"></div><div id="er"></div><div id="sl"></div><div id="sr"></div></div>
+  <div id="shift" class="sl0"><canvas id="pile" aria-hidden="true"></canvas><div id="sl"></div><div id="sr"></div></div>
   <canvas id="fly" aria-hidden="true"></canvas>
   <button id="next" class="side" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </main>
@@ -158,7 +154,7 @@ let cur=0,spread=false,size='',data=[],info={},items=[],mark=null;
 const shown=()=>!spread?[cur]:cur===0?[0]:cur>=89?[89]:[cur,cur+1].filter(i=>i<88);
 function leaf(i,eager){
   const d=document.createElement('div');d.className='page'+(i===88?' end':'');d.dataset.leaf=i;
-  if(i!==88){const m=new Image();m.decoding='sync';m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');if(eager)m.src=src(i);d.append(m);if(info[i])d.style.background=info[i].bg}
+  if(i!==88){const m=new Image();m.decoding='sync';m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');m.style.background=`url(${src(i,'thumbs')}) center/contain no-repeat`;m.onload=()=>m.style.background='';m.fetchPriority=sides(cur).includes(i)?'high':'low';if(eager)m.src=src(i);d.append(m);if(info[i])d.style.background=info[i].bg}
   return d;
 }
 function update(){
@@ -188,21 +184,40 @@ const sides=c=>spread?(c===0?[-1,0]:c>=89?[89,-1]:[c,c+1]):[c===0?-1:c===1?88:be
 const spineAt=c=>{const W=stage.clientWidth;return Math.round(spread?W/2+(c===0?-w/2:c>=89?w/2:0):c===0?(W-w)/2:Math.max(W-w-10,(W-w)/2))};
 function place(x){spine=x;shift.style.transform=`translate3d(${x-w}px,${top}px,0)`}
 function lay(s){['sl','sr'].forEach((id,k)=>{const el=$(id),d=s[k]<0?null:pageOf(s[k]);if(el.firstChild!==d)d?el.replaceChildren(d):el.replaceChildren();el.parentNode.classList.toggle(id+'0',!d)})}
-function thick(c){const m=spread?11:6;$('el').style.width=Math.round(c/89*m)+'px';$('er').style.width=Math.round((89-c)/89*m)+'px'}
+// Light on an open page: dark in the fold, a little falling off at the outer edge.
+const FOLD=[[0,.46],[.01,.3],[.035,.15],[.08,.05],[.15,0],[.9,0],[1,.06]];
+for(const [v,a] of[['--fr',90],['--fl',270]])document.documentElement.style.setProperty(v,`linear-gradient(${a}deg,${FOLD.map(([p,o])=>`rgba(40,28,16,${o}) ${p*100}%`)})`);
+// Near the fold the paper sinks, so its top and bottom edges curve inwards there.
+const DIP=.13,dipAt=q=>q<DIP?h*.011*(1-q/DIP)**2:0;
+function clip(el,left,on){if(!on){el.style.clipPath='';return}
+  const a=[],b=[];for(let k=0;k<=12;k++){const q=DIP*k/12,x=left?w-q*w:q*w,d=dipAt(q);a.push(`${x}px ${d}px`);b.unshift(`${x}px ${h-d}px`)}
+  const X=left?0:w;el.style.clipPath=`polygon(${[...a,`${X}px 0px`,`${X}px ${h}px`,...b]})`}
+function pile(s){ // the sheets lying under each side: each one shows a sliver at the outer and lower edge
+  const c=$('pile'),g=c.getContext('2d'),P=44,open=s[0]>=0&&s[1]>=0;c.width=(2*w+2*P)*dpr;c.height=(h+2*P)*dpr;
+  c.style.cssText=`left:${-P}px;top:${-P}px;width:${2*w+2*P}px;height:${h+2*P}px`;g.scale(dpr,dpr);g.translate(P+w,P);
+  clip($('sl'),true,open);clip($('sr'),false,open);
+  const at=s[1]>=0?s[1]:s[0],max=spread?9:5;
+  const path=(d,x,y)=>{g.beginPath();for(let k=12;k>=0;k--){const q=DIP*k/12;g[k===12?'moveTo':'lineTo'](d*q*w,open?dipAt(q):0)}
+    for(let k=0;k<=12;k++){const q=DIP*k/12;g.lineTo(d*q*w,h-(open?dipAt(q):0)+y*(open?k/12:1))}g.lineTo(d*(w+x),h+y);g.lineTo(d*(w+x),x?.8:0);g.closePath()};
+  const sheets=[-1,1].map((d,k)=>s[k]<0?0:1+Math.round((d<0?at:89-at)/89*(max-1)));
+  for(const [blur,dy,o] of[[30,15,.3],[9,4,.26],[2.5,1,.3]])[-1,1].forEach((d,k)=>{if(!sheets[k])return;g.save();g.shadowColor=`rgba(50,34,16,${o})`;g.shadowBlur=blur*dpr;g.shadowOffsetY=dy*dpr;g.fillStyle='#e9e1d1';path(d,sheets[k]*.9,sheets[k]*.6);g.fill();g.restore()});
+  [-1,1].forEach((d,k)=>{for(let j=sheets[k];j>0;j--){const u=(j*7)%5/5,x=j*.95+(u-.4)*.7,y=j*.6;
+    path(d,x,y);g.fillStyle=`hsl(40 ${26+u*12}% ${93-j*.9-u*4}%)`;g.fill();g.lineWidth=.5;g.strokeStyle=`rgba(84,62,38,${.3+u*.2})`;g.stroke()}});
+}
 function stock(){
   const want=new Set(sides(cur));let n=cur,p=cur;
   for(let k=0;k<3;k++){if(n>=0&&(n=spread?(n===0?1:n>=87?(n<89?89:-1):n+2):after(n))>=0)sides(n).forEach(i=>want.add(i));if(k<2&&p>=0&&(p=spread?(p<=0?-1:p===1?0:p>=89?87:p-2):before(p))>=0)sides(p).forEach(i=>want.add(i))}
   want.delete(-1);for(const i of pages.keys())if(!want.has(i))pages.delete(i);want.forEach(pageOf);
 }
-function rest(){const s=sides(cur);lay(s);thick(cur);place(spineAt(cur));stock();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!fly)g2.clearRect(0,0,fx.width,fx.height)}))}
+function rest(){const s=sides(cur);lay(s);pile(s);place(spineAt(cur));stock();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!fly)g2.clearRect(0,0,fx.width,fx.height)}))}
 
 const BEND=.4;
 function face(i,back){ // one side of the leaf, at screen size, with the same fold shading as the page at rest
   const c=document.createElement('canvas'),g=c.getContext('2d');c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
-  const paint=()=>{g.fillStyle=i===88?'#172b3a':info[i]?.bg||'#fff';g.fillRect(0,0,c.width,c.height);
+  const paint=()=>{g.fillStyle=i===88?'#f6f1e6':info[i]?.bg||'#fff';g.fillRect(0,0,c.width,c.height);
     const m=pageOf(i).querySelector('img');if(m&&m.complete&&m.naturalWidth){const k=Math.min(c.width/m.naturalWidth,c.height/m.naturalHeight),a=m.naturalWidth*k,b=m.naturalHeight*k;g.imageSmoothingQuality='high';g.drawImage(m,(c.width-a)/2,(c.height-b)/2,a,b)}
     else if(m)m.addEventListener('load',()=>{paint();if(fly)draw()},{once:true});
-    const s=g.createLinearGradient(back?c.width:0,0,back?0:c.width,0);s.addColorStop(0,'rgba(30,20,10,.34)');s.addColorStop(.03,'rgba(30,20,10,.14)');s.addColorStop(.12,'rgba(30,20,10,0)');g.fillStyle=s;g.fillRect(0,0,c.width,c.height)};
+    const s=g.createLinearGradient(back?c.width:0,0,back?0:c.width,0),o=i===0||i===89?.35:1;for(const [p,a] of FOLD)s.addColorStop(p,`rgba(40,28,16,${a*o})`);g.fillStyle=s;g.fillRect(0,0,c.width,c.height)};
   paint();return c;
 }
 const lean=(t,s,k)=>Math.PI*Math.max(0,Math.min(1,t*(1+k)-k*(1-s)));
@@ -210,7 +225,7 @@ function tip(t,k){let x=0;for(let j=0;j<24;j++)x+=Math.cos(lean(t,(j+.5)/24,k))/
 function timeFor(x,k){let a=0,b=1;for(let j=0;j<18;j++){const m=(a+b)/2;tip(m,k)>x?a=m:b=m}return(a+b)/2}
 function draw(){
   const f=fly,W=w*dpr,H=h*dpr,p=f.dir>0?f.t:1-f.t,e=p*p*(3-2*p);place(f.x0+(f.x1-f.x0)*e);
-  const ox=spine*dpr,cy=(top+h/2)*dpr,vx=fx.width/2,D=W*4.2,N=Math.max(60,Math.ceil(W/4)),d=W/N,S=[];
+  const ox=spine*dpr,cy=(top+h/2)*dpr,vx=fx.width/2,D=W*4.2,N=Math.max(60,Math.ceil(W/2)),d=W/N,S=[];
   let x=0,z=0,lo=0,hi=0,zt=0;
   for(let j=0;j<N;j++){const a=lean(f.t,(j+.5)/N,f.k),nx=x+Math.cos(a)*d,nz=z+Math.sin(a)*d,q=D/(D-z),r=D/(D-nz);
     S.push([vx+(ox+x-vx)*q,vx+(ox+nx-vx)*r,(q+r)/2,z+nz,a,j]);x=nx;z=nz;lo=Math.min(lo,x);hi=Math.max(hi,x);zt=Math.max(zt,z)}
@@ -219,10 +234,11 @@ function draw(){
   const rise=Math.min(1,zt/W*1.6);
   const shade=(to,a)=>{if(Math.abs(to)<2)return;const g=g2.createLinearGradient(ox,0,ox+to,0);g.addColorStop(0,`rgba(25,15,5,${a})`);g.addColorStop(.7,`rgba(25,15,5,${a*.6})`);g.addColorStop(1,'rgba(25,15,5,0)');g2.fillStyle=g;g2.fillRect(Math.min(ox,ox+to),cy-H/2,Math.abs(to),H)};
   if(f.under[1]>=0)shade(Math.min(W,hi+zt*.35+W*.04*rise),.42*rise);if(f.under[0]>=0)shade(-Math.min(W,-lo+zt*.25),.34*rise);
-  S.sort((a,b)=>a[3]-b[3]);const cw=f.front.width,ch=f.front.height,sw=cw/N;
+  S.sort((a,b)=>a[3]-b[3]);const cw=f.front.width,ch=f.front.height,sw=cw/N,op=f.o0+(f.o1-f.o0)*e;
   for(const [a,b,q,,ang,j] of S){
-    const fr=b>a,l=Math.floor(Math.min(a,b)),r=Math.ceil(Math.max(a,b)),n=Math.max(1,r-l),y=cy-H/2*q,hh=H*q;
-    g2.drawImage(fr?f.front:f.back,fr?j*sw:cw-(j+1)*sw,0,sw,ch,l,y,n,hh);
+    const fr=b>a,l=Math.floor(Math.min(a,b)),r=Math.ceil(Math.max(a,b)),n=Math.max(1,r-l),dp=dipAt((j+.5)/N)*dpr*op,y=cy-(H/2-dp)*q,hh=(H-2*dp)*q;
+    g2.drawImage(fr?f.front:f.back,fr?j*sw:cw-(j+1)*sw,dp,sw,ch-2*dp,l,y,n,hh);
+    if(j===N-1){g2.fillStyle='rgba(84,62,38,.35)';g2.fillRect(fr?r-dpr:l,y,dpr,hh)}
     const c=Math.cos(ang),dark=(1-Math.abs(c))*(fr?.34:.24)+(fr?.05:.02)*Math.sin(ang);
     if(dark>.004){g2.fillStyle=`rgba(25,15,5,${dark})`;g2.fillRect(l,y,n,hh)}
   }
@@ -232,7 +248,7 @@ function begin(to){
   document.querySelectorAll('.mark').forEach(m=>m.remove());
   const under=fw?[A[0],B[1]]:[B[0],A[1]];
   fly={to,dir,t:fw?0:1,k:hard?.06:BEND,under,x0:spine,x1:spineAt(to),front:face(fw?A[1]:B[1]),back:face(fw?B[0]:A[0],true)};
-  draw();lay(under);
+  fly.o0=A[0]>=0&&A[1]>=0?1:0;fly.o1=B[0]>=0&&B[1]>=0?1:0;draw();lay(under);pile(under);
 }
 function end(done){cancelAnimationFrame(raf);raf=0;const f=fly;fly=null;if(!f)return;if(done)cur=f.to;rest();update()}
 function glide(done,ms,ease){
