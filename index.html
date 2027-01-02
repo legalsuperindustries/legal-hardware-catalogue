@@ -9,7 +9,7 @@
 <meta name="description" content="Legal Hardware product catalogue 2027–28: aldrops, latches, handles, hinges, tower bolts, knobs, hangers and door kits.">
 <meta property="og:title" content="Legal Hardware Catalogue 2027–28">
 <meta property="og:description" content="Turn the pages, search any item code and zoom in to see prices.">
-<link rel="preload" as="image" href="m/001.webp?v=3">
+<link rel="preload" as="image" href="m/001.webp?v=4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville&display=swap">
 <style>
 :root{color-scheme:light;--table:#d8cdbb;--navy:#172b3a;--paper:#fffdf8;--gold:#d9a52b;--ink:#172b3a;--line:#e4dac8;--soft:#5c6670}
@@ -33,16 +33,22 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #find:hover{background:var(--paper)}
 /* Book */
 #stage{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#stage.single{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-#shift{transition:transform .6s ease}
-.page{background:#fff;overflow:hidden}
+#stage{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 50% 45%,#e6dccb,#cfc2ac)}
+#shift{position:absolute;left:0;top:0;will-change:transform}
+#fly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#sl,#sr{position:absolute;top:0;width:50%;height:100%}#sr{left:50%}
+.page{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
 .page img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
-#book .page{box-shadow:0 2px 16px #3b2c1755}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(30,20,10,.34),rgba(30,20,10,.14) 3%,rgba(30,20,10,0) 12%)}
+#sl .page::after{background:linear-gradient(270deg,rgba(30,20,10,.34),rgba(30,20,10,.14) 3%,rgba(30,20,10,0) 12%)}
 .end{background:var(--navy)}
-#one{position:relative;perspective:2200px;perspective-origin:50% 50%;box-shadow:0 10px 28px #3b2c1766}
-#one .page{position:absolute;inset:0;transform-origin:0 50%;backface-visibility:hidden;will-change:transform}
-#one .page::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b120a99,#1b120a26 45%,#1b120a4d);opacity:var(--s,0);pointer-events:none}
-#one.glide .page,#one.glide .page::after{transition:transform var(--t,.42s) cubic-bezier(.22,.7,.25,1),opacity var(--t,.42s) linear}
+/* Cover boards and the edges of the stacked pages */
+.board{position:absolute;top:-5px;bottom:-5px;width:calc(50% + 9px);background:#12222e;box-shadow:0 12px 26px #3b2c1780,0 2px 5px #3b2c1766;transition:opacity .2s}
+.bl{right:50%;border-radius:5px 0 0 5px}.br{left:50%;border-radius:0 5px 5px 0}
+.sl0 .bl,.sr0 .br{opacity:0}
+.sl0 .br,.sr0 .bl{width:calc(50% + 4px)}
+#el,#er{position:absolute;top:1px;bottom:1px;background:repeating-linear-gradient(90deg,#fffdf8 0 1px,#c9bda6 1px 2px)}
+#el{right:100%}#er{left:100%}.sl0 #el,.sr0 #er{display:none}
 .mark{position:absolute;border:3px solid #c8102e;border-radius:8px;box-shadow:0 0 0 4px #ffffffb3;pointer-events:none;animation:mark .5s ease 3}
 @keyframes mark{50%{transform:scale(1.25)}}
 .side{position:absolute;top:50%;margin-top:-28px;width:48px;height:56px;background:var(--navy);color:#fff;z-index:5}
@@ -90,7 +96,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .foot form{gap:6px;font-size:14px}#num{width:56px;padding:0}
  .foot label{display:none}
 }
-@media(prefers-reduced-motion:reduce){#shift,#one.glide .page,#one.glide .page::after{transition:none}.mark{animation:none}}
+@media(prefers-reduced-motion:reduce){.mark{animation:none}}
 @media (max-width:359px){#down,#share{font-size:13px;gap:4px;padding:0 4px}#down svg,#share svg{width:18px;height:18px}}
 </style>
 </head>
@@ -99,13 +105,14 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 <header class="top">
   <img src="logo.webp" alt="Legal, Open With Elegance" width="115" height="44">
   <button id="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>Search item code or name</button>
-  <a id="down" class="btn" href="Legal-Hardware-Catalogue-2027-28.pdf?v=3" download="Legal-Hardware-Catalogue-2027-28.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
+  <a id="down" class="btn" href="Legal-Hardware-Catalogue-2027-28.pdf?v=4" download="Legal-Hardware-Catalogue-2027-28.pdf"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</a>
   <button id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4M8.7 13.4l6.6 4"/></svg>Share</button>
   <button id="full" class="wide" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </header>
 <main id="stage">
   <button id="prev" class="side" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="shift"></div>
+  <div id="shift" class="sl0"><div class="board bl"></div><div class="board br"></div><div id="el"></div><div id="er"></div><div id="sl"></div><div id="sr"></div></div>
+  <canvas id="fly" aria-hidden="true"></canvas>
   <button id="next" class="side" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </main>
 <nav class="foot" aria-label="Catalogue">
@@ -128,7 +135,6 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   <div id="pan"><div id="sheet"></div></div>
 </div>
 <div id="msg" hidden role="status"></div>
-<script src="lib/page-flip.browser.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, R=1273/1800;
@@ -142,21 +148,20 @@ const STARTS=SECTIONS.flatMap(s=>s[1]).sort((a,b)=>a[1]-b[1]);
 // Book leaves: 0 cover … 87, 88 blank endpaper (two-page view only), 89 back cover.
 const LEAVES=90, fileOf=i=>i===89?89:i+1;
 // m = pages for turning, pages = large pages for zoom, thumbs = lists.
-const src=(i,d='m')=>`${d}/${String(fileOf(i)).padStart(3,'0')}.webp?v=3`;
+const src=(i,d='m')=>`${d}/${String(fileOf(i)).padStart(3,'0')}.webp?v=4`;
 const label=i=>i===0?'Cover':i===1?'Index':i===2?'About':i>=88?'Back':String(i-2);
 const leafOf=t=>{t=String(t).trim().toLowerCase();const n={cover:0,index:1,about:2,back:89}[t];if(n!==undefined)return n;return /^\d+$/.test(t)&&+t>=1&&+t<=85?+t+2:-1};
 const nameOf=i=>{if(i<3||i>87)return label(i);let r='';for(const s of STARTS)if(s[1]<=i-2)r=s[0];return r};
 const after=i=>i>=89?-1:i===87?89:i+1, before=i=>i<=0?-1:i===89?87:i-1;
-let book=null,cur=0,spread=false,size='',data=[],info={},items=[],mark=null;
+let cur=0,spread=false,size='',data=[],info={},items=[],mark=null;
 
 const shown=()=>!spread?[cur]:cur===0?[0]:cur>=89?[89]:[cur,cur+1].filter(i=>i<88);
 function leaf(i,eager){
   const d=document.createElement('div');d.className='page'+(i===88?' end':'');d.dataset.leaf=i;
-  if(i!==88){const m=new Image();m.decoding='async';m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');if(eager)m.src=src(i);d.append(m);if(info[i])d.style.background=info[i].bg}
+  if(i!==88){const m=new Image();m.decoding='sync';m.dataset.i=i;m.alt='Catalogue page: '+label(i)+(i>2&&i<88?', '+nameOf(i):'');if(eager)m.src=src(i);d.append(m);if(info[i])d.style.background=info[i].bg}
   return d;
 }
 function update(){
-  $('shift').style.transform=spread?`translateX(${cur===0?-25:cur>=89?25:0}%)`:'';
   $('range').value=cur;
   if(document.activeElement!==$('num'))$('num').value=shown().map(label).join('–');
   for(const b of['prev','prev2'])$(b).disabled=cur===0;
@@ -173,80 +178,119 @@ function paintMark(){
   m.className='mark';m.style.cssText=`left:calc(${((1-w)/2+x*w)*100}% - 7px);top:calc(${((1-h)/2+y*h)*100}% - 6px);width:calc(${bw*w*100}% + 14px);height:calc(${bh*h*100}% + 12px)`;p.append(m);
 }
 
-// Single page view: the page follows the finger. Only transforms and opacity change, so the phone's graphics chip does the work.
-const one={w:0,leaves:new Map(),busy:0};
-const pose=(i,a)=>{const d=one.leaves.get(i);if(!d)return;d.style.transform=a?`rotateY(${-a}deg)`:'none';d.style.setProperty('--s',a/90)};
-function stock(){ // keep the pages on both sides of the open one ready and decoded
-  const want=[cur];let n=cur,p=cur;for(let k=0;k<3;k++){n=after(n);if(n>=0)want.push(n)}for(let k=0;k<2;k++){p=before(p);if(p>=0)want.push(p)}
-  for(const [i,d] of one.leaves)if(!want.includes(i)){d.remove();one.leaves.delete(i)}
-  for(const i of want)if(!one.leaves.has(i)){const d=leaf(i,true);d.style.zIndex=200-i;one.leaves.set(i,d);$('one').append(d);pose(i,i<cur?90:0);d.firstChild.decode?.().catch(()=>{})}
+// The book: two real sides, a spine, and one leaf that bends as it turns. At rest the pages are plain images;
+// only the turning leaf is drawn on a canvas, in thin upright slices along a curved sheet of paper.
+const stage=$('stage'),shift=$('shift'),fx=$('fly'),g2=fx.getContext('2d');
+const pages=new Map();let w=0,h=0,top=0,spine=0,fly=null,raf=0,tok=0,dpr=1;
+const pageOf=i=>{let d=pages.get(i);if(!d){d=leaf(i,true);pages.set(i,d);d.firstChild?.decode?.().catch(()=>{})}return d};
+// What lies on the left and on the right when the book is open at c. On a phone the left side is the page just turned.
+const sides=c=>spread?(c===0?[-1,0]:c>=89?[89,-1]:[c,c+1]):[c===0?-1:c===1?88:before(c),c];
+const spineAt=c=>{const W=stage.clientWidth;return Math.round(spread?W/2+(c===0?-w/2:c>=89?w/2:0):c===0?(W-w)/2:Math.max(W-w-10,(W-w)/2))};
+function place(x){spine=x;shift.style.transform=`translate3d(${x-w}px,${top}px,0)`}
+function lay(s){['sl','sr'].forEach((id,k)=>{const el=$(id),d=s[k]<0?null:pageOf(s[k]);if(el.firstChild!==d)d?el.replaceChildren(d):el.replaceChildren();el.parentNode.classList.toggle(id+'0',!d)})}
+function thick(c){const m=spread?11:6;$('el').style.width=Math.round(c/89*m)+'px';$('er').style.width=Math.round((89-c)/89*m)+'px'}
+function stock(){
+  const want=new Set(sides(cur));let n=cur,p=cur;
+  for(let k=0;k<3;k++){if(n>=0&&(n=spread?(n===0?1:n>=87?(n<89?89:-1):n+2):after(n))>=0)sides(n).forEach(i=>want.add(i));if(k<2&&p>=0&&(p=spread?(p<=0?-1:p===1?0:p>=89?87:p-2):before(p))>=0)sides(p).forEach(i=>want.add(i))}
+  want.delete(-1);for(const i of pages.keys())if(!want.has(i))pages.delete(i);want.forEach(pageOf);
 }
-function settle(to,ms=420){ // finish a turn, or let the page fall back
-  const el=$('one');el.style.setProperty('--t',(calm?0:ms)+'ms');el.classList.add('glide');el.offsetWidth;
-  cur=to;for(const i of one.leaves.keys())pose(i,i<cur?90:0);
-  update();clearTimeout(one.busy);one.busy=setTimeout(()=>{el.classList.remove('glide');stock()},(calm?0:ms)+30);
-}
-function turn(d){const to=d>0?after(cur):before(cur);if(to<0)return;if(!one.leaves.has(to)){clearTimeout(one.busy);$('one').classList.remove('glide');stock()}settle(to)}
+function rest(){const s=sides(cur);lay(s);thick(cur);place(spineAt(cur));stock();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!fly)g2.clearRect(0,0,fx.width,fx.height)}))}
 
-let drag=null,tap=null;const fingers=new Map();
-const stage=$('stage');
+const BEND=.4;
+function face(i,back){ // one side of the leaf, at screen size, with the same fold shading as the page at rest
+  const c=document.createElement('canvas'),g=c.getContext('2d');c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  const paint=()=>{g.fillStyle=i===88?'#172b3a':info[i]?.bg||'#fff';g.fillRect(0,0,c.width,c.height);
+    const m=pageOf(i).querySelector('img');if(m&&m.complete&&m.naturalWidth){const k=Math.min(c.width/m.naturalWidth,c.height/m.naturalHeight),a=m.naturalWidth*k,b=m.naturalHeight*k;g.imageSmoothingQuality='high';g.drawImage(m,(c.width-a)/2,(c.height-b)/2,a,b)}
+    else if(m)m.addEventListener('load',()=>{paint();if(fly)draw()},{once:true});
+    const s=g.createLinearGradient(back?c.width:0,0,back?0:c.width,0);s.addColorStop(0,'rgba(30,20,10,.34)');s.addColorStop(.03,'rgba(30,20,10,.14)');s.addColorStop(.12,'rgba(30,20,10,0)');g.fillStyle=s;g.fillRect(0,0,c.width,c.height)};
+  paint();return c;
+}
+const lean=(t,s,k)=>Math.PI*Math.max(0,Math.min(1,t*(1+k)-k*(1-s)));
+function tip(t,k){let x=0;for(let j=0;j<24;j++)x+=Math.cos(lean(t,(j+.5)/24,k))/24;return x*w}
+function timeFor(x,k){let a=0,b=1;for(let j=0;j<18;j++){const m=(a+b)/2;tip(m,k)>x?a=m:b=m}return(a+b)/2}
+function draw(){
+  const f=fly,W=w*dpr,H=h*dpr,p=f.dir>0?f.t:1-f.t,e=p*p*(3-2*p);place(f.x0+(f.x1-f.x0)*e);
+  const ox=spine*dpr,cy=(top+h/2)*dpr,vx=fx.width/2,D=W*4.2,N=Math.max(60,Math.ceil(W/4)),d=W/N,S=[];
+  let x=0,z=0,lo=0,hi=0,zt=0;
+  for(let j=0;j<N;j++){const a=lean(f.t,(j+.5)/N,f.k),nx=x+Math.cos(a)*d,nz=z+Math.sin(a)*d,q=D/(D-z),r=D/(D-nz);
+    S.push([vx+(ox+x-vx)*q,vx+(ox+nx-vx)*r,(q+r)/2,z+nz,a,j]);x=nx;z=nz;lo=Math.min(lo,x);hi=Math.max(hi,x);zt=Math.max(zt,z)}
+  g2.clearRect(0,0,fx.width,fx.height);
+  // Shadow of the lifted leaf on the pages below
+  const rise=Math.min(1,zt/W*1.6);
+  const shade=(to,a)=>{if(Math.abs(to)<2)return;const g=g2.createLinearGradient(ox,0,ox+to,0);g.addColorStop(0,`rgba(25,15,5,${a})`);g.addColorStop(.7,`rgba(25,15,5,${a*.6})`);g.addColorStop(1,'rgba(25,15,5,0)');g2.fillStyle=g;g2.fillRect(Math.min(ox,ox+to),cy-H/2,Math.abs(to),H)};
+  if(f.under[1]>=0)shade(Math.min(W,hi+zt*.35+W*.04*rise),.42*rise);if(f.under[0]>=0)shade(-Math.min(W,-lo+zt*.25),.34*rise);
+  S.sort((a,b)=>a[3]-b[3]);const cw=f.front.width,ch=f.front.height,sw=cw/N;
+  for(const [a,b,q,,ang,j] of S){
+    const fr=b>a,l=Math.floor(Math.min(a,b)),r=Math.ceil(Math.max(a,b)),n=Math.max(1,r-l),y=cy-H/2*q,hh=H*q;
+    g2.drawImage(fr?f.front:f.back,fr?j*sw:cw-(j+1)*sw,0,sw,ch,l,y,n,hh);
+    const c=Math.cos(ang),dark=(1-Math.abs(c))*(fr?.34:.24)+(fr?.05:.02)*Math.sin(ang);
+    if(dark>.004){g2.fillStyle=`rgba(25,15,5,${dark})`;g2.fillRect(l,y,n,hh)}
+  }
+}
+function begin(to){
+  tok++;const A=sides(cur),B=sides(to),dir=to>cur?1:-1,fw=dir>0,hard=cur===0||to===0||(spread&&(cur>=89||to>=89));
+  document.querySelectorAll('.mark').forEach(m=>m.remove());
+  const under=fw?[A[0],B[1]]:[B[0],A[1]];
+  fly={to,dir,t:fw?0:1,k:hard?.06:BEND,under,x0:spine,x1:spineAt(to),front:face(fw?A[1]:B[1]),back:face(fw?B[0]:A[0],true)};
+  draw();lay(under);
+}
+function end(done){cancelAnimationFrame(raf);raf=0;const f=fly;fly=null;if(!f)return;if(done)cur=f.to;rest();update()}
+function glide(done,ms,ease){
+  const f=fly,a=f.t,b=(f.dir>0)===done?1:0;if(calm)return end(done);let t0=0;f.done=done;cancelAnimationFrame(raf);
+  const go=now=>{if(fly!==f)return;t0=t0||now;const p=Math.min(1,(now-t0)/ms);f.t=a+(b-a)*ease(p);if(p>=1){f.t=b;draw();return end(done)}draw();raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go);
+}
+const both=p=>p<.5?2*p*p:1-2*(1-p)*(1-p), out=p=>1-(1-p)**2.4;
+const settleNow=()=>{if(fly)end(fly.done??false)};
+function flip(to){settleNow();if(to<0||to===cur)return;begin(to);glide(true,spread?900:760,both)}
+const nextOf=c=>!spread?after(c):c===0?1:c===87?89:c>=89?-1:c+2, prevOf=c=>!spread?before(c):c<=0?-1:c===1?0:c>=89?87:c-2;
+function step(d){settleNow();flip(d>0?nextOf(cur):prevOf(cur))}
+function jump(i){ // any distance is one turn of the book; wait a moment for the new pages
+  if(i<0)return;i=Math.min(89,i);if(!spread&&i===88)i=89;if(spread&&i>0&&i<89)i-=(i+1)%2;
+  settleNow();if(i===cur)return update();const k=++tok,need=sides(i).filter(n=>n>=0&&n!==88).map(n=>pageOf(n).firstChild.decode().catch(()=>{}));
+  Promise.race([Promise.all(need),new Promise(r=>setTimeout(r,600))]).then(()=>{if(k===tok)flip(i)});
+}
+
+let drag=null,tap=null,frame=0;const fingers=new Map();
+const where=e=>{const r=stage.getBoundingClientRect(),s=sides(cur),two=spread&&s[0]>=0&&s[1]>=0,l=spread&&s[0]>=0?spine-w:spine;return[(e.clientX-r.left-l)/(two?2*w:w),(e.clientY-r.top-top)/h]};
 stage.addEventListener('pointerdown',e=>{
-  if(spread||e.target.closest('button')||e.button)return;
-  fingers.set(e.pointerId,[e.clientX,e.clientY]);
-  if(fingers.size===2){if(drag?.leaf!=null)settle(cur,200);drag=null;tap=null;fingers.clear();const r=$('one').getBoundingClientRect();openZ((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);return}
-  clearTimeout(one.busy);$('one').classList.remove('glide');stock();for(const i of one.leaves.keys())pose(i,i<cur?90:0);
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0,leaf:null};
+  if(e.target.closest('button')||e.button)return;
+  fingers.set(e.pointerId,1);
+  if(fingers.size===2){if(fly)end(false);drag=null;tap=null;fingers.clear();return openZ(...where(e))}
+  settleNow();tok++;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,lx:e.clientX,lt:e.timeStamp,v:0,dx:0,on:false};
   try{stage.setPointerCapture(e.pointerId)}catch(_){}
 });
-const angle=dx=>{const c=dx<0?1+dx/(one.w*.95):dx/(one.w*.95);return Math.acos(Math.max(0,Math.min(1,c)))*180/Math.PI};
-let frame=0;
 stage.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dt=e.timeStamp-drag.lt;
   if(dt>0){drag.v=.6*(e.clientX-drag.lx)/dt+.4*drag.v;drag.lx=e.clientX;drag.lt=e.timeStamp}
-  if(drag.leaf===null){if(Math.abs(dx)<7)return;drag.dir=dx<0?1:-1;const to=drag.dir>0?after(cur):before(cur);if(to<0){drag.end=true;return}drag.end=false;drag.leaf=drag.dir>0?cur:to;drag.x+=dx<0?-7:7}
+  if(!drag.on){if(Math.abs(dx)<7)return;drag.dir=dx<0?1:-1;const to=drag.dir>0?nextOf(cur):prevOf(cur);if(to<0)return;drag.on=true;drag.x+=dx<0?-7:7;begin(to)}
   drag.dx=e.clientX-drag.x;
-  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(drag&&drag.leaf!==null)pose(drag.leaf,angle(drag.dir>0?Math.min(0,drag.dx):Math.max(0,drag.dx)))});
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(!drag?.on||!fly)return;const k=spread?1.5:2;fly.t=timeFor(Math.max(-w,Math.min(w,fly.dir*w+drag.dx*k)),fly.k);draw()});
 });
 function lift(e){
   fingers.delete(e.pointerId);if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;
-  if(g.leaf!==null){
-    const go=e.type==='pointerup'&&(g.v*g.dir<-.3||(g.dx*g.dir<-one.w*.28&&g.v*g.dir<.2));
-    const ms=Math.max(200,Math.min(420,420-Math.abs(g.v)*120));settle(go?(g.dir>0?after(cur):before(cur)):cur,ms);return}
+  if(g.on){if(!fly)return;
+    const go=e.type==='pointerup'&&(g.v*g.dir<-.3||(g.dx*g.dir<-w*.24&&g.v*g.dir<.2)),left=Math.abs(fly.t-((fly.dir>0)===go?1:0));
+    return glide(go,180+460*left,out)}
   if(e.type!=='pointerup'||Math.abs(e.clientX-g.x)>10||Math.abs(e.clientY-g.y)>10||e.timeStamp-g.t>400)return;
-  // Tap the page edge to turn; double tap the middle to zoom.
-  const r=$('one').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  if(x<.2)return turn(-1);if(x>.8)return turn(1);
+  // Tap the cover to open it, a page edge to turn, twice in the middle to zoom.
+  const [x,y]=where(e);if(cur===0)return step(1);if(y<0||y>1)return;
+  if(x<.16)return step(-1);if(x>.84)return step(1);
   if(tap&&e.timeStamp-tap<350){tap=null;openZ(x,y)}else tap=e.timeStamp;
 }
 stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
 
 function build(){
-  const W=stage.clientWidth,H=stage.clientHeight,wide=W>700;
-  const availW=W-(wide?136:16),availH=H-(wide?36:16);
-  const two=availW/2>=availH*R*.62&&W>620;
-  const w=Math.floor(Math.min(availH*R,availW/(two?2:1))),h=Math.floor(w/R),key=w+'x'+h+two;
-  if(key===size||w<80)return; size=key;spread=two;
-  if(book){book.destroy();book=null}
-  clearTimeout(one.busy);one.leaves.clear();stage.classList.toggle('single',!two);
-  $('shift').style.width=w*(two?2:1)+'px';
-  if(!two){
-    if(cur===88)cur=89;one.w=w;
-    $('shift').innerHTML=`<div id="one" style="width:${w}px;height:${h}px"></div>`;stock();update();return;
-  }
-  $('shift').innerHTML='<div id="book"></div>';
-  for(let i=0;i<LEAVES;i++){const d=leaf(i);if(i===0||i===89)d.dataset.density='hard';$('book').append(d)}
-  if(cur>0&&cur<89)cur-=(cur+1)%2;
-  book=new St.PageFlip($('book'),{width:w,height:h,size:'fixed',usePortrait:false,showCover:true,startPage:cur,flippingTime:calm?1:700,maxShadowOpacity:.4,swipeDistance:20,showPageCorners:!calm});
-  load();book.loadFromHTML(document.querySelectorAll('#book .page'));
-  book.on('flip',e=>{cur=+e.data;load();update()});
-  update();
+  const W=stage.clientWidth,H=stage.clientHeight,wide=W>700,availH=H-(wide?44:24),two=(W-136)/2>=availH*R*.62&&W>620;
+  // On a phone part of the turned page stays in view on the left.
+  const nw=Math.floor(Math.min(availH*R,two?(W-150)/2:W-Math.round(W*.115)-10)),key=nw+'x'+W+'x'+H+two;
+  if(key===size||nw<80)return;size=key;cancelAnimationFrame(raf);fly=null;drag=null;spread=two;w=nw;h=Math.floor(w/R);top=Math.round((H-h)/2);
+  dpr=Math.min(2,devicePixelRatio||1);fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);
+  shift.style.width=2*w+'px';shift.style.height=h+'px';
+  if(two){if(cur>0&&cur<89)cur-=(cur+1)%2}else if(cur===88)cur=89;
+  rest();update();
 }
-function load(){document.querySelectorAll('#book img').forEach(m=>{const i=+m.dataset.i;if(!m.src&&Math.abs(i-cur)<=5)m.src=src(i)})}
-function jump(i){if(i<0)return;i=Math.min(89,i);
-  if(!spread){if(i===88)i=89;if(i===after(cur)||i===before(cur))return settle(i);clearTimeout(one.busy);$('one').classList.remove('glide');cur=i;stock();for(const k of one.leaves.keys())pose(k,k<cur?90:0);return update()}
-  if(i>0&&i<89)i-=(i+1)%2;cur=i;load();book.turnToPage(i);cur=i;update()}
-function step(d){if(!spread)return turn(d);d>0?book.flipNext():book.flipPrev()}
 function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').hidden=true,2200)}
 
 // Search and product list
@@ -344,7 +388,7 @@ addEventListener('hashchange',()=>{const i=fromHash();if(i>=0&&!shown().includes
 let rt;const sizeWatch=new ResizeObserver(()=>{if(document.activeElement===$('num')||document.activeElement===$('q'))return;clearTimeout(rt);rt=setTimeout(build,120)});
 if(history.state?.over)try{history.replaceState(null,'')}catch(e){}
 cur=Math.max(0,fromHash());build();sizeWatch.observe(stage);
-fetch('codes.json?v=3').then(r=>r.json()).then(d=>{data=d;index();document.querySelectorAll('#shift .page').forEach(p=>{const n=info[+p.dataset.leaf];if(n)p.style.background=n.bg});if(!$('panel').hidden)list()}).catch(()=>{});
+fetch('codes.json?v=4').then(r=>r.json()).then(d=>{data=d;index();document.querySelectorAll('#shift .page').forEach(p=>{const n=info[+p.dataset.leaf];if(n)p.style.background=n.bg});if(!$('panel').hidden)list()}).catch(()=>{});
 }
 </script>
 </body>
